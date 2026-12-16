@@ -155,6 +155,81 @@ body:is([data-screen="menu"],[data-screen="run"]) .top{flex:none}
 .run-footer .run-meta{width:100%;justify-content:space-between;align-items:center;margin-top:3px}
 .run-footer .streak{flex-shrink:0}
 .dialog a{color:inherit;text-underline-offset:3px}
+/* Private two-player article race */
+.menu .mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:has(body[data-screen="coop"]){height:100%;overflow:hidden;overscroll-behavior:none}
+body[data-screen="coop"]{height:100dvh;min-height:0;overflow:hidden}
+body[data-screen="coop"] .app{height:100dvh;min-height:0;gap:clamp(8px,2dvh,24px);padding:clamp(10px,3.2dvh,42px) clamp(12px,3.8vw,52px)}
+.coop{min-height:0;display:flex;flex-direction:column;justify-content:center}
+.coop-lobby{width:min(680px,100%);margin:auto;min-height:0;display:flex;flex-direction:column;gap:clamp(7px,2dvh,20px)}
+.coop-lobby .section-label{margin-bottom:5px}
+.coop-lobby input{width:100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(7px,1.3dvh,12px);color:var(--ink)}
+.coop-input-row{display:flex;gap:8px;align-items:stretch}
+.coop-note{font-size:12px;color:var(--dim);margin:5px 0 0}
+.coop-pack{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:clamp(6px,1.5dvh,13px);font-size:18px;font-weight:750}
+.coop-pack[aria-pressed=true]{background:var(--ink);color:var(--bg)}.coop-pack[aria-pressed=true]:hover:not(:disabled){background:#e5e5e0}
+.coop-pack:disabled{opacity:.72}
+.coop-board{display:flex;flex-direction:column;gap:7px;min-width:0}
+.coop-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(8px,1.6dvh,16px);border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:650;min-width:0}
+.coop-player span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.coop-player strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.coop-player[data-self=true]{border-color:#ffffff75}.coop-player[data-ready=true] strong{color:#77d9a0}
+.coop-ready{width:100%}.coop-race{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.coop-race-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.coop-race-top .coop-board{width:min(36vw,300px)}.coop-race-top .coop-player strong,.coop-end .coop-player strong{font-size:clamp(20px,4dvh,35px);line-height:1}
+.coop-timer{font-size:clamp(35px,8dvh,70px);font-weight:800;letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}
+.coop-timer.urgent{color:#ffb6b6}
+.coop-word-area{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.coop-word-area .word{max-width:100%;font-size:clamp(27px,min(var(--word-size,13vw),22dvh),165px)}
+.coop-feedback{height:24px;font-size:19px;font-weight:750;color:#77d9a0}.coop-feedback[data-right=false]{color:#ff9eac}
+.coop-choices{margin:0 auto 10px}.coop-choice{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:clamp(8px,2dvh,18px);font-size:clamp(25px,4vw,44px);font-weight:690;display:flex;align-items:center;justify-content:space-between;gap:4px;letter-spacing:-.05em}
+.coop-choice:active{transform:scale(.97)}
+@media(max-width:700px){.menu .mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.menu .mode-card{padding:9px;min-width:0}.menu .mode-card b{font-size:clamp(15px,4vw,23px)}.menu .mode-card span{font-size:11px}.coop-race-top .coop-board{width:55%}.coop-player{font-size:13px}.coop-lobby .menu-title{font-size:clamp(30px,7dvh,55px)}.coop-choices kbd{padding:4px}.coop-lobby .action-primary{padding:10px}}
+@media(max-height:550px){.coop-lobby{gap:5px}.coop-lobby .menu-title{font-size:clamp(26px,7dvh,42px)}.coop-lobby .intro{font-size:12px;margin:2px 0}.coop-lobby .section-label{font-size:11px;margin-bottom:3px}.coop-lobby .coop-player{padding:6px 10px}.coop-lobby .action-primary{padding:7px}.coop-note{font-size:10px}.coop-lobby input{padding:5px}.coop-pack{padding:5px}.coop-race-top .section-label{margin-bottom:3px}}
+
+/* Race feedback, private room chat and detailed scores */
+.coop-choice[data-article=der]{background:#2456ad;border-color:#739bdf;color:white}
+.coop-choice[data-article=die]{background:#ae3747;border-color:#e48791;color:white}
+.coop-choice[data-article=das]{background:#177b4b;border-color:#70ca9e;color:white}
+.coop-choice[data-article=der]:hover:not(:disabled){background:#3065c1}
+.coop-choice[data-article=die]:hover:not(:disabled){background:#c44354}
+.coop-choice[data-article=das]:hover:not(:disabled){background:#218f5c}
+.coop-choice kbd{color:#fff;border-color:#ffffff60}
+.coop-choices{margin-bottom:0}
+.coop-skip{width:min(760px,100%);align-self:center;padding:clamp(7px,1.3dvh,12px);border:1px solid var(--line);border-radius:10px;font-weight:650;display:flex;justify-content:center;align-items:center;gap:12px}
+.coop-feedback[data-right=true],.coop-feedback[data-right=false],.coop-feedback[data-right=skip]{color:var(--ink)}
+.coop-player[data-flash=right]{background:#218653;border-color:#79dca1}
+.coop-player[data-flash=wrong]{background:#a93040;border-color:#f194a1}
+.coop-player[data-flash=skip]{background:#777d7860}
+.coop-player{transition:background .12s,border-color .12s}
+.coop-end .coop-player{display:grid;grid-template-columns:1fr auto;gap:7px 12px}
+.coop-end .coop-details{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:550;color:var(--dim)}
+.coop-details b{font-weight:750;color:var(--ink)}
+.coop-chat{max-height:min(480px,65dvh);min-height:0;display:flex;flex-direction:column;gap:9px;padding:14px;border:1px solid var(--line);background:var(--panel);border-radius:13px}
+.coop-chat h2{margin:0;font-size:16px;letter-spacing:-.02em}
+.coop-chat-log{flex:1;min-height:70px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px}
+.coop-chat-empty{font-size:13px;color:var(--dim);margin:auto;text-align:center}
+.coop-chat-message{align-self:flex-start;flex-shrink:0;width:fit-content;max-width:84%;font-size:13px;line-height:1.4;padding:8px 11px;border-radius:13px 13px 13px 4px;background:#303433;color:#f7f7f7;overflow-wrap:anywhere;white-space:pre-wrap}
+.coop-chat-message[data-self=true]{align-self:flex-end;background:#fff;color:#161817;border-radius:13px 13px 4px 13px}
+.coop-chat-compose{display:flex;gap:6px;min-width:0}
+.coop-chat-compose input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);font-size:13px}
+.coop:is([data-phase=lobby],[data-phase=end]){display:grid;grid-template-columns:minmax(0,680px) minmax(210px,320px);align-items:center;justify-content:center;gap:clamp(12px,3vw,40px)}
+.coop:is([data-phase=lobby],[data-phase=end]) .coop-lobby{margin:0}
+.coop-chat{height:clamp(200px,55dvh,460px)}
+@media(max-width:700px){.coop:is([data-phase=lobby],[data-phase=end]){grid-template-columns:1fr;grid-template-rows:minmax(0,auto) minmax(90px,1fr);align-content:center;gap:8px}.coop-lobby{gap:6px}.coop-chat{height:auto;max-height:168px;padding:8px;gap:5px}.coop-chat-log{min-height:24px}.coop-chat-message{padding:4px 7px}.coop-chat h2{font-size:13px}.coop-lobby .section-label{font-size:11px;margin-bottom:3px}.coop-lobby input{padding:6px}.coop-lobby .coop-player{padding:7px 10px}.coop-lobby .coop-pack{padding:5px}.coop-lobby .intro{font-size:12px}.coop-lobby .menu-title{font-size:clamp(25px,6dvh,44px)}}
+@media(max-height:550px) and (min-width:701px){.coop-chat{height:75dvh;max-height:75dvh}}
+@media(max-height:490px) and (max-width:700px){.coop:is([data-phase=lobby],[data-phase=end]){display:flex;flex-direction:column}.coop-chat{width:100%;max-height:100px;flex:1}.coop-chat h2{display:none}.coop-chat-log{min-height:18px}}
+/* Let the multiplayer results extend below the scoreboard and chat. */
+html:has(body[data-screen="coop"] #coop[data-phase="end"]){height:auto;overflow:auto;overscroll-behavior:auto}
+body[data-screen="coop"]:has(#coop[data-phase="end"]){height:auto;min-height:100dvh;overflow:visible}
+body[data-screen="coop"]:has(#coop[data-phase="end"]) .app{height:auto;min-height:100dvh}
+.coop[data-phase="end"]{align-content:start;grid-template-rows:auto auto}
+.coop[data-phase="end"] .coop-chat{min-height:100px}
+.run-review{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}
+.coop .run-review{grid-column:1/-1;margin-top:8px}
+.run-review h2.review-heading{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:0}
+.run-review .review-note{margin:0;color:var(--dim);font-size:13px}
+@media(max-width:700px){.coop[data-phase="end"]{grid-template-rows:auto auto auto;align-content:start;gap:16px}.coop[data-phase="end"] .coop-chat{height:160px}.coop[data-phase="end"] .run-review{margin-top:0}}
 </style>
 </head>
 <body>
@@ -185,6 +260,7 @@ body:is([data-screen="menu"],[data-screen="run"]) .top{flex:none}
   <div class="mode-grid">
     <button class="mode-card primary" id="start-quiz"><b>Quiz mode</b><span>Choose der, die or das and build your streak.</span></button>
     <button class="mode-card" id="start-learn"><b>Learning mode</b><span>See the article in color and label how well you know it.</span></button>
+    <button class="mode-card" id="start-coop"><b>Multiplayer</b><span>Race a friend in a private room.</span></button>
   </div>
   <div class="menu-bottom"><label class="length" for="run-length">Words per session <select id="run-length"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select></label><button class="small-btn" id="open-library">Vocabulary library</button></div>
   <p class="storage-warning" id="menu-message" hidden></p>
@@ -219,6 +295,30 @@ body:is([data-screen="menu"],[data-screen="run"]) .top{flex:none}
     <div class="run-meta"><div class="run-count"><strong id="session-position">1 / 20</strong> <span id="card-level"></span></div><div class="streak" id="streak"><span class="streak-number" id="streak-number">0</span><span class="streak-label">Streak</span></div></div>
   </footer>
 </section>
+<section class="screen coop" id="coop" hidden>
+ <div id="coop-lobby" class="coop-lobby">
+  <div><h1 class="menu-title">Article race.</h1><p class="intro" id="coop-message" role="status">Creating your private room…</p></div>
+  <div id="coop-invite-row"><label class="section-label" for="coop-link">Private invite link</label><div class="coop-input-row"><input id="coop-link" readonly aria-label="Private invite link"><button class="small-btn" id="coop-copy">Copy link</button></div><p class="coop-note" id="coop-link-note"></p></div>
+  <div><label class="section-label" for="coop-nick">Your nickname</label><input id="coop-nick" maxlength="24" autocomplete="off" placeholder="Your nickname"></div>
+  <div><span class="section-label">Vocabulary packs</span><div class="pack-row" id="coop-packs">
+   <button class="coop-pack" data-level="A1">A1</button><button class="coop-pack" data-level="A2">A2</button><button class="coop-pack" data-level="B1">B1</button><button class="coop-pack" data-level="B2">B2</button>
+  </div></div>
+  <div class="coop-board" id="coop-lobby-board"><div class="coop-player" id="coop-lobby-p0"><span id="coop-lobby-name0"></span><strong id="coop-lobby-score0"></strong></div><div class="coop-player" id="coop-lobby-p1"><span id="coop-lobby-name1"></span><strong id="coop-lobby-score1"></strong></div></div>
+  <button class="action-primary coop-ready" id="coop-ready" disabled>Ready</button>
+  <button class="small-btn" id="coop-retry" hidden>Try again</button>
+ </div>
+ <div id="coop-race" class="coop-race" hidden>
+  <div class="coop-race-top"><div><span class="section-label" id="coop-race-packs"></span><div class="coop-timer" id="coop-timer">1:00</div></div><div class="coop-board" id="coop-race-board"><div class="coop-player" id="coop-race-p0"><span id="coop-race-name0"></span><strong id="coop-race-score0">0</strong></div><div class="coop-player" id="coop-race-p1"><span id="coop-race-name1"></span><strong id="coop-race-score1">0</strong></div></div></div>
+  <div class="coop-word-area"><p class="prompt" id="coop-prompt">Get ready</p><h1 class="word" id="coop-word"></h1><div id="coop-feedback" class="coop-feedback" aria-live="polite"></div></div>
+  <div class="choices coop-choices"><button class="coop-choice" data-article="der">der <kbd>A</kbd></button><button class="coop-choice" data-article="die">die <kbd>S</kbd></button><button class="coop-choice" data-article="das">das <kbd>D</kbd></button></div><button class="coop-skip" id="coop-skip">I don’t know <kbd>F</kbd></button>
+ </div>
+ <div id="coop-end" class="coop-lobby coop-end" hidden><div><h1 class="menu-title" id="coop-result">Time’s up.</h1><p class="intro" id="coop-result-note"></p></div><div class="coop-board"><div class="coop-player" id="coop-end-p0"><span id="coop-end-name0"></span><strong id="coop-end-score0"></strong><div class="coop-details"><span><b id="coop-end-correct0">0</b> correct</span><span><b id="coop-end-wrong0">0</b> incorrect</span><span><b id="coop-end-skipped0">0</b> skipped</span></div></div><div class="coop-player" id="coop-end-p1"><span id="coop-end-name1"></span><strong id="coop-end-score1"></strong><div class="coop-details"><span><b id="coop-end-correct1">0</b> correct</span><span><b id="coop-end-wrong1">0</b> incorrect</span><span><b id="coop-end-skipped1">0</b> skipped</span></div></div></div><button class="action-primary" id="coop-rematch">Play again</button></div>
+ <aside class="coop-chat" id="coop-chat" aria-label="Private room chat" hidden>
+  <h2>Room chat</h2><div class="coop-chat-log" id="coop-chat-log" role="log" aria-live="polite"><p class="coop-chat-empty">No messages yet.</p></div>
+  <form class="coop-chat-compose" id="coop-chat-form"><input id="coop-chat-input" maxlength="250" autocomplete="off" placeholder="Message your friend…" aria-label="Chat message" disabled><button class="small-btn" id="coop-chat-send" type="submit" disabled>Send</button></form>
+ </aside>
+ <section class="run-review" id="coop-review" hidden><h2 class="review-heading">Words from your race</h2><p class="review-note" id="coop-review-note"></p><div class="word-grid" id="coop-review-grid"></div></section>
+</section>
 <section class="screen results" id="results" hidden>
   <div><h1>Gut gemacht!</h1><p class="results-sub" id="results-sub"></p></div>
   <div class="summary-grid">
@@ -227,6 +327,7 @@ body:is([data-screen="menu"],[data-screen="run"]) .top{flex:none}
     <article class="summary-card das"><div class="summary-top"><b>das</b><span id="count-das"></span></div><ul class="summary-words" id="words-das"></ul></article>
   </div>
   <div class="results-actions"><button class="action-primary" id="again">Play again</button><button class="small-btn" id="results-library">Vocabulary library</button></div>
+  <section class="run-review"><h2 class="review-heading">Words from this session</h2><div class="word-grid" id="solo-review-grid"></div></section>
 </section>
 <section class="screen library" id="library" hidden>
   <div><h1>Wortschatz.</h1><p class="intro">Browse and manage your vocabulary.</p></div>
@@ -2607,8 +2708,8 @@ function setStatus(id,value){
 function counters(){const p=pool(),c={new:0,known:0,learning:0,ignore:0};p.forEach(x=>c[status(x.id)]++);return{...c,total:p.length}}
 function setScreen(name){
  screen=name;document.body.dataset.screen=name;document.body.removeAttribute("data-gender");document.body.classList.remove("revealed","learning-mode");
- for(const s of ["menu","run","results","library"])show(s,s===name);
- show("home",name==="menu");show("menu-back",name!=="menu");show("end-run",name==="run");
+ for(const s of ["menu","run","results","library","coop"])show(s,s===name);
+ show("home",name==="menu");show("menu-back",name!=="menu");show("end-run",name==="run");show("settings",name!=="coop");
 }
 function renderMenu(){
  setScreen("menu");
@@ -2785,6 +2886,7 @@ function renderResults(){
    li.appendChild(note);list.appendChild(li);
   }
  }
+ renderReviewWords("solo-review-grid",ids);
 }
 function openLibrary(filter="all"){cancelSpeech();lib.levels=[...state.levels];lib.status=STATUSES.includes(filter)?filter:"all";lib.query="";lib.page=0;setScreen("library");renderLibrary()}
 function renderLibrary(){
@@ -2795,7 +2897,15 @@ function renderLibrary(){
  text("lib-page","Page "+(lib.page+1)+" of "+pages);$("lib-prev").disabled=lib.page===0;$("lib-next").disabled=lib.page>=pages-1;
  const grid=$("word-grid");grid.replaceChildren();
  if(!all.length){const p=document.createElement("p");p.textContent="No matching nouns.";grid.appendChild(p)}
- for(const item of all.slice(lib.page*pageSize,(lib.page+1)*pageSize)){
+ for(const item of all.slice(lib.page*pageSize,(lib.page+1)*pageSize))grid.appendChild(makeWordCard(item,()=>{if(lib.status!=="all")renderLibrary()}));
+}
+function renderReviewWords(gridId,ids){
+ const grid=$(gridId),items=[...new Set(ids)].map(id=>byId.get(id)).filter(Boolean);
+ grid.replaceChildren();
+ if(!items.length){const p=document.createElement("p");p.textContent="No words appeared this session.";grid.appendChild(p)}
+ for(const item of items)grid.appendChild(makeWordCard(item));
+}
+function makeWordCard(item,onChange){
   const el=document.createElement("article");el.className="word-card "+item.article;
   const row=document.createElement("div");row.className="noun-row";
   const h=document.createElement("h2");h.lang="de";h.textContent=item.article+" "+item.word;row.appendChild(h);
@@ -2807,11 +2917,10 @@ function renderLibrary(){
   const controls=[];
   for(const st of STATUSES){
    const b=document.createElement("button");b.type="button";b.className="status-icon";b.dataset.status=st;b.textContent=SYMBOLS[st];b.title=LABELS[st];b.setAttribute("aria-label",LABELS[st]+" status for "+item.word);b.setAttribute("aria-pressed",status(item.id)===st);
-   b.addEventListener("click",()=>{setStatus(item.id,st);save();if(lib.status!=="all"){renderLibrary();return}for(const c of controls)c.setAttribute("aria-pressed",c.dataset.status===status(item.id))});
+   b.addEventListener("click",()=>{setStatus(item.id,st);save();for(const c of controls)c.setAttribute("aria-pressed",c.dataset.status===status(item.id));onChange?.()});
    controls.push(b);buttons.appendChild(b);
   }
-  el.appendChild(buttons);grid.appendChild(el);
- }
+  el.appendChild(buttons);return el;
 }
 const synth=window.speechSynthesis;let speechTimer=null,audioContext=null;
 function voices(){try{return synth?synth.getVoices().filter(v=>v.localService===true&&/^de(?:[-_]|$)/i.test(v.lang)).sort((a,b)=>Number(/^de[-_]DE$/i.test(b.lang))-Number(/^de[-_]DE$/i.test(a.lang))||Number(b.default)-Number(a.default)||a.name.localeCompare(b.name)):[]}catch(e){return []}}
@@ -2858,7 +2967,7 @@ function endSound(){
  }catch(e){}
 }
 function openSettings(){$("sound-effects").checked=state.sounds;$("autoplay").checked=state.autoAudio;refreshVoiceUI();show("legacy",Boolean(state.legacy));if(state.legacy)text("legacy","Previous version: "+state.legacy.correct+" / "+state.legacy.total+" correct.");$("settings-dialog").showModal()}
-function goMenu(){cancelSpeech();renderMenu()}
+function goMenu(){if(screen==="coop")coopLeave(true);cancelSpeech();renderMenu()}
 function toggleLevel(l){state.levels=state.levels.includes(l)?state.levels.filter(x=>x!==l):LEVELS.filter(x=>x===l||state.levels.includes(x));save();renderMenu()}
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){$("fullscreen").title="Use browser full screen"}}
 $("word-audio").innerHTML=ICON;$("example-audio").innerHTML=ICON;$("translation-toggle").innerHTML=TRANSLATE;$("settings").innerHTML=GEAR;$("fullscreen").innerHTML=EXPAND;$("menu-back").innerHTML=svg('<path d="m12 19-7-7 7-7M5 12h14"/>');
@@ -2886,7 +2995,376 @@ $("restart").addEventListener("click",()=>{if(!confirm("Reset all word states an
 $("fullscreen").addEventListener("click",fullscreen);
 document.addEventListener("fullscreenchange",()=>{const active=Boolean(document.fullscreenElement),label=active?"Exit full screen":"Full screen";$("fullscreen").innerHTML=active?SHRINK:EXPAND;$("fullscreen").setAttribute("aria-label",label);$("fullscreen").title=label});
 if(synth?.addEventListener)synth.addEventListener("voiceschanged",()=>{refreshVoiceUI();if(screen==="library")renderLibrary()});
+// Multiplayer is intentionally independent of solo practice and its stored word statuses.
+let coop=null,peerLoader=null;
+const COOP_VERSION=4, COOP_DURATION=60000, COOP_GRACE=500, COOP_REVEAL=300, COOP_PENALTY=2000;
+const COOP_HEARTBEAT=5000, COOP_SILENCE=15000, COOP_PROBE_TIMEOUT=10000;
+function coopToken(){return Array.from(window.crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("")}
+function coopInvite(){try{return /^#coop=([0-9a-f]{32})\.([0-9a-f]{32})$/.exec(window.location.hash)}catch(e){return null}}
+function coopURL(c){const u=new URL(window.location.href);u.hash="coop="+c.id+"."+c.secret;return u.href}
+function coopRememberURL(c){try{window.history.replaceState(null,"",coopURL(c))}catch(e){}}
+function coopClearURL(){try{if(coopInvite())window.history.replaceState(null,"",window.location.href.split("#")[0])}catch(e){}}
+function loadPeer(){
+ if(window.Peer)return Promise.resolve(window.Peer);
+ if(peerLoader)return peerLoader;
+ peerLoader=new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js";script.async=true;
+  const timer=setTimeout(()=>{script.remove();reject(new Error("Connection library timed out."))},12000);
+  script.onload=()=>{clearTimeout(timer);window.Peer?resolve(window.Peer):reject(new Error("Connection library unavailable."))};
+  script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("Could not load multiplayer. Check your internet connection."))};
+  document.head.appendChild(script);
+ }).catch(e=>{peerLoader=null;throw e});return peerLoader;
+}
+function coopName(value,fallback){return typeof value==="string"?value.trim().slice(0,24)||fallback:fallback}
+function coopSend(c,msg){if(c.conn?.open)try{c.conn.send(msg)}catch(e){if(c.joined)coopLost(c);else coopFail(c,"Connection lost. Try again.")}}
+function coopChat(c,visible){
+ $("coop").dataset.phase=c.phase;show("coop-chat",visible);show("coop-review",c.phase==="end");
+ $("coop-chat-input").disabled=!c.joined||!visible;$("coop-chat-send").disabled=!c.joined||!visible;
+}
+function coopRenderChat(c){
+ const log=$("coop-chat-log"),rows=c.messages.map(m=>{
+  const row=document.createElement("div");row.className="coop-chat-message";row.dataset.self=String(m.player===c.self);row.setAttribute("aria-label",m.name+": "+m.text);row.textContent=m.text;return row;
+ });
+ if(!rows.length){const empty=document.createElement("p");empty.className="coop-chat-empty";empty.textContent="No messages yet.";rows.push(empty)}
+ log.replaceChildren(...rows);log.scrollTop=log.scrollHeight;
+}
+function coopPost(c,player,raw){
+ if(!c.joined||!["lobby","end"].includes(c.phase)||typeof raw!=="string")return;
+ const value=raw.trim().slice(0,250);if(!value)return;
+ const m={player,name:c.players[player].name,text:value};c.messages.push(m);if(c.messages.length>100)c.messages.shift();coopRenderChat(c);
+ coopSend(c,{type:"chat",message:m});
+}
+function coopFlash(c,i,outcome){
+ c.flashes[i]={outcome,until:Date.now()+520};$("coop-race-p"+i).dataset.flash=outcome;
+}
+function coopAudioUnlock(){
+ if(!state.sounds)return;
+ try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audioContext??=new Audio();if(audioContext.state==="suspended")audioContext.resume().catch(()=>{})}catch(e){}
+}
+// Approved clock preview: two short escapement impacts, cached per audio context.
+let coopClockBuffers=null;
+const COOP_CLOCK_VOLUME=.12;
+function makeCoopClockBuffers(rate){
+ let seed=27;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ function impact(tock){
+  const a=new Float32Array(Math.floor(rate*.095));
+  const fs=tock?[520,1180,1940,3080,4710]:[690,1450,2360,3540,5290],g=[.11,.26,.23,.15,.07],d=[.009,.008,.005,.0032,.0017];
+  for(const [delay,amp] of [[0,1],[tock?.0078:.0056,.20]]){
+   let lp=0,last=0,start=Math.floor(delay*rate);
+   for(let j=0;j<a.length-start;j++){
+    const t=j/rate;lp+=.36*(rand()*2-1-lp);
+    const transient=(.85*lp+.15*(lp-last))*Math.exp(-t/.00145);last=lp;
+    const ring=fs.reduce((sum,f,i)=>sum+g[i]*Math.exp(-t/d[i])*Math.sin(2*Math.PI*f*t),0);
+    a[start+j]+=amp*Math.min(1,t/.00025)*(.74*transient+ring);
+   }
+  }
+  return a;
+ }
+ const sounds=[impact(false),impact(true)];let peak=0;
+ for(const a of sounds)for(const x of a)peak=Math.max(peak,Math.abs(x));
+ return sounds.map((a,i)=>{
+  const buffer=audioContext.createBuffer(1,a.length,rate),out=buffer.getChannelData(0),scale=(i?.52:.57)*COOP_CLOCK_VOLUME/(peak||1);
+  for(let j=0;j<a.length;j++)out[j]=a[j]*scale;
+  return buffer;
+ });
+}
+function coopTickSound(slot){
+ if(!state.sounds)return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  audioContext??=new Audio();if(audioContext.state==="suspended")return;
+  coopClockBuffers??=makeCoopClockBuffers(audioContext.sampleRate);
+  const source=audioContext.createBufferSource();source.buffer=coopClockBuffers[slot%2];source.connect(audioContext.destination);source.start(audioContext.currentTime);
+ }catch(e){}
+}
+function coopStopPresence(c){
+ clearInterval(c.presenceTimer);clearTimeout(c.probeTimer);c.presenceTimer=null;c.probeTimer=null;
+}
+function coopHeard(c){
+ c.lastHeard=Date.now();clearTimeout(c.probeTimer);c.probeTimer=null;
+}
+function coopStartPresence(c){
+ coopStopPresence(c);coopHeard(c);
+ c.presenceTimer=setInterval(()=>{
+  if(coop!==c||!c.joined)return;
+  if(!c.conn?.open){coopLost(c);return}
+  // A fresh probe gives a newly resumed/suspended browser time to reply,
+  // rather than immediately evicting someone after local timer throttling.
+  if(Date.now()-c.lastHeard>=COOP_SILENCE&&c.probeTimer==null){
+   const conn=c.conn;
+   c.probeTimer=setTimeout(()=>{if(coop===c&&c.joined&&c.conn===conn)coopLost(c)},COOP_PROBE_TIMEOUT);
+  }
+  coopSend(c,{type:"heartbeat"});
+ },COOP_HEARTBEAT);
+}
+function coopReleasePeer(c){
+ coopStopPresence(c);clearTimeout(c.joinTimer);clearTimeout(c.handshakeTimer);clearTimeout(c.retryTimer);
+ const conn=c.conn,peer=c.peer;c.conn=null;c.peer=null;c.open=false;
+ try{conn?.close()}catch(e){}try{peer?.destroy()}catch(e){}
+}
+function coopDispose(clearURL=true){
+ const c=coop;coop=null;if(c){clearInterval(c.tick);coopReleasePeer(c)}
+ if(clearURL)coopClearURL();
+}
+function coopLeave(clearURL){
+ const c=coop;
+ if(c?.joined&&c.conn?.open)try{c.conn.send({type:"leave"})}catch(e){}
+ coopDispose(clearURL);
+}
+// pagehide runs for normal tab closure, navigation and refresh. Keeping
+// the invite in the URL allows a refreshed/restored tab to join again.
+window.addEventListener("pagehide",()=>{if(coop)coopLeave(false)});
+window.addEventListener("pageshow",e=>{if(e.persisted&&!coop&&screen==="coop"){const invite=coopInvite();if(invite)openCoop(invite);else renderMenu()}});
+function coopFail(c,message){
+ if(coop!==c||c.phase==="failed")return;
+ c.phase="failed";c.joined=false;document.body.removeAttribute("data-gender");coopChat(c,false);clearInterval(c.tick);coopReleasePeer(c);show("coop-invite-row",false);
+ show("coop-lobby",true);show("coop-race",false);show("coop-end",false);text("coop-message",message);$("coop-ready").disabled=true;$("coop-copy").disabled=true;$("coop-nick").disabled=true;show("coop-retry",true);
+ document.querySelectorAll(".coop-pack").forEach(b=>b.disabled=true);
+}
+function coopBoard(c,where){
+ const order=[0,1].sort((a,b)=>where==="lobby"?a-b:c.players[b].score-c.players[a].score||a-b);
+ order.forEach((i,rank)=>{
+  const p=c.players[i],el=$("coop-"+where+"-p"+i);el.style.order=rank;el.dataset.self=String(i===c.self);el.dataset.ready=String(where==="lobby"&&p.ready);
+  text("coop-"+where+"-name"+i,(where==="lobby"?"":(rank+1)+". ")+p.name+(i===c.self?" (You)":""));
+  text("coop-"+where+"-score"+i,where==="lobby"?(i!==c.self&&!c.joined?"Waiting…":p.ready?"Ready":"Not ready"):p.score);
+  if(where==="end"){text("coop-end-correct"+i,p.score);text("coop-end-wrong"+i,p.wrong);text("coop-end-skipped"+i,p.skipped)}
+ });
+}
+function coopLobby(c){
+ if(coop!==c)return;c.phase="lobby";show("coop-lobby",true);show("coop-race",false);show("coop-end",false);show("coop-retry",false);
+ show("coop-invite-row",c.open&&c.self===0&&!c.joined);$("coop-copy").disabled=!c.open||c.joined;$("coop-nick").disabled=false;
+ text("coop-message",!c.open?"Connecting to multiplayer…":!c.joined?(c.self===0?(c.waitMessage||"Invite a friend to join."):"Joining the private room…"):"Both players need to ready up.");
+ $("coop-ready").disabled=!c.joined||!c.levels.length;$("coop-ready").textContent=c.players[c.self].ready?"Cancel ready":"Ready";
+ document.querySelectorAll(".coop-pack").forEach(b=>{b.setAttribute("aria-pressed",c.levels.includes(b.dataset.level));b.disabled=!c.open||c.self===1&&!c.joined||c.players[c.self].ready});
+ coopBoard(c,"lobby");coopChat(c,true);
+}
+function coopSnapshot(c){coopSend(c,{type:"lobby",levels:c.levels,players:c.players,now:Date.now()})}
+function coopUpdateLobby(c){
+ coopLobby(c);if(c.self===0){coopSnapshot(c);if(c.joined&&c.levels.length&&c.players.every(p=>p.ready))coopStart(c)}
+}
+function coopTogglePack(c,level){
+ if(!LEVELS.includes(level)||c.phase!=="lobby")return;
+ c.levels=LEVELS.filter(x=>x===level?!c.levels.includes(x):c.levels.includes(x));c.players.forEach(p=>p.ready=false);coopUpdateLobby(c);
+}
+function coopRematch(c){
+ if(c.phase!=="end")return;
+ c.players.forEach(p=>{p.ready=false;p.score=0;p.index=0;p.wrong=0;p.skipped=0;p.unlockAt=0});coopUpdateLobby(c);
+}
+function coopShuffle(c){
+ const ids=deck.filter(x=>c.levels.includes(x.level)).map(x=>x.id);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids;
+}
+function coopStart(c){
+ if(c.phase!=="lobby"||c.self!==0)return;
+ const startAt=Date.now()+3000,queue=coopShuffle(c);
+ const msg={type:"start",round:coopToken(),queue,startAt,endAt:startAt+COOP_DURATION,levels:c.levels,players:c.players.map(p=>({...p,score:0,index:0,wrong:0,skipped:0,unlockAt:0}))};
+ coopSend(c,msg);coopBegin(c,msg);
+}
+function coopNow(c){return Date.now()+(c.self===0?0:c.offset)}
+function coopBegin(c,msg){
+ if(c.phase!=="lobby"||!Array.isArray(msg.queue)||!msg.queue.length||new Set(msg.queue).size!==msg.queue.length||!msg.queue.every(id=>byId.has(id))||msg.endAt-msg.startAt!==COOP_DURATION)return;
+ c.phase="race";c.round=msg.round;c.queue=msg.queue;c.startAt=msg.startAt;c.endAt=msg.endAt;c.levels=msg.levels;c.players=msg.players.map(p=>({...p,score:0,index:0,wrong:0,skipped:0,unlockAt:0}));c.reveal=null;c.flashes=[null,null];c.lastTickSlot=null;c.seen=new Set();c.stopped=false;coopChat(c,false);document.body.removeAttribute("data-gender");for(let i=0;i<2;i++)delete $("coop-race-p"+i).dataset.flash;
+ show("coop-lobby",false);show("coop-end",false);show("coop-race",true);text("coop-race-packs",c.levels.join(" · ")+" · Race");text("coop-feedback","");
+ clearInterval(c.tick);c.tick=setInterval(()=>coopTick(c),100);coopBoard(c,"race");coopTick(c);
+}
+function coopTick(c){
+ if(coop!==c||c.phase!=="race")return;
+ const now=coopNow(c),remaining=c.endAt-now,left=Math.max(0,Math.ceil(remaining/1000)),before=now<c.startAt,finished=remaining<=0,p=c.players[c.self],exhausted=p.index>=c.queue.length;
+ const revealed=!finished&&c.reveal&&now<c.reveal.until;
+ if(!revealed){c.reveal=null;document.body.removeAttribute("data-gender");text("coop-feedback","")}
+ else document.body.dataset.gender=c.reveal.article;
+ const locked=!finished&&now<p.unlockAt;
+ text("coop-timer",before?"1:00":Math.floor(left/60)+":"+String(left%60).padStart(2,"0"));$("coop-timer").classList.toggle("urgent",!before&&remaining<10000);
+ if(!before&&remaining>0&&remaining<10000){const slot=Math.ceil(remaining/500);if(slot!==c.lastTickSlot){c.lastTickSlot=slot;coopTickSound(slot)}}
+ text("coop-prompt",before?"Get ready":finished?"Time’s up":revealed&&c.reveal.outcome==="wrong"?"Time penalty · "+Math.max(1,Math.ceil((p.unlockAt-now)/1000))+"s":revealed?"":exhausted?"All words answered":"Choose the article");
+ if(!before&&!finished&&!revealed&&!exhausted)c.seen.add(c.queue[p.index]);
+ const word=before?String(Math.max(1,Math.ceil((c.startAt-now)/1000))):finished?"":revealed?c.reveal.article+" "+c.reveal.word:exhausted?"":byId.get(c.queue[p.index]).word;
+ if($("coop-word").textContent!==word){text("coop-word",word);$("coop-word").style.setProperty("--word-size",Math.min(13,130/Math.max(1,word.length))+"vw")}
+ const disabled=before||finished||exhausted||locked;
+ document.querySelectorAll(".coop-choice").forEach(b=>b.disabled=disabled);$("coop-skip").disabled=disabled;
+ for(let i=0;i<2;i++)if(c.flashes[i]&&Date.now()>=c.flashes[i].until){delete $("coop-race-p"+i).dataset.flash;c.flashes[i]=null}
+ if(finished&&!c.stopped){c.stopped=true;endSound()}
+ if(c.self===0&&now>=c.endAt+COOP_GRACE)coopFinish(c);
+}
+function coopApply(c,i,choice,at){
+ const p=c.players[i],item=byId.get(c.queue[p.index]),outcome=choice==="unknown"?"skip":item.article===choice?"right":"wrong";
+ p.index++;if(outcome==="right")p.score++;else if(outcome==="wrong")p.wrong++;else p.skipped++;
+ p.unlockAt=at+(outcome==="wrong"?COOP_PENALTY:COOP_REVEAL);coopFlash(c,i,outcome);return{item,outcome};
+}
+function coopAnswer(c,choice){
+ if(!c||c.phase!=="race"||![...ARTICLES,"unknown"].includes(choice))return;
+ const now=coopNow(c),p=c.players[c.self],index=p.index;if(now<c.startAt||now>=c.endAt||now<p.unlockAt||index>=c.queue.length)return;
+ const {item,outcome}=coopApply(c,c.self,choice,now);c.reveal={article:item.article,word:item.word,outcome,until:p.unlockAt};
+ if(outcome!=="skip")feedbackSound(outcome==="right");
+ text("coop-feedback",outcome==="right"?"✓ Correct":outcome==="wrong"?"× Incorrect · +2s":"Skipped");$("coop-feedback").dataset.right=outcome==="skip"?"skip":String(outcome==="right");
+ if(c.self===0)coopSend(c,{type:"progress",round:c.round,player:p,outcome});
+ else coopSend(c,{type:"answer",round:c.round,index,choice,at:now});
+ coopBoard(c,"race");coopTick(c);
+}
+function coopFinish(c){
+ if(c.phase!=="race")return;
+ const msg={type:"final",round:c.round,players:c.players};coopSend(c,msg);coopResult(c,msg);
+}
+function coopResult(c,msg){
+ if(c.phase!=="race"||msg.round!==c.round)return;
+ clearInterval(c.tick);if(!c.stopped)endSound();c.phase="end";c.players=msg.players;document.body.removeAttribute("data-gender");coopChat(c,true);
+ show("coop-race",false);show("coop-lobby",false);show("coop-end",true);
+ const diff=c.players[c.self].score-c.players[1-c.self].score;
+ text("coop-result",diff===0?"It’s a tie.":diff>0?"You win!":c.players[1-c.self].name+" wins!");
+ text("coop-result-note","Correct answers in 60 seconds");coopBoard(c,"end");
+ const seen=[...c.seen];text("coop-review-note",seen.length+" words · Status changes are saved to your vocabulary.");renderReviewWords("coop-review-grid",seen);
+ $("coop-rematch").disabled=false;text("coop-rematch","Play again");
+}
+function coopMessage(c,msg){
+ if(coop!==c||c.phase==="failed"||!msg||typeof msg!=="object")return;
+ if(msg.type==="reject"){coopFail(c,"This room is unavailable or already full.");return}
+ if(c.joined){
+  coopHeard(c);
+  if(msg.type==="leave"){coopLost(c);return}
+  if(msg.type==="heartbeat"){coopSend(c,{type:"heartbeat-ack"});return}
+  if(msg.type==="heartbeat-ack")return;
+ }
+ if(c.self===0){
+  if(msg.type==="hello"&&c.phase==="lobby"&&!c.joined){
+   if(msg.secret!==c.secret||msg.version!==COOP_VERSION){coopSend(c,{type:"reject"});c.conn?.close();return}
+   clearTimeout(c.handshakeTimer);c.joined=true;c.waitMessage="";c.attempts=0;c.players[1].name=coopName(msg.name,"Player 2");coopStartPresence(c);coopUpdateLobby(c);return;
+  }
+  if(!c.joined)return;
+  if(msg.type==="chat-send"){coopPost(c,1,msg.text);return}
+  if(msg.type==="pack-toggle"&&c.phase==="lobby"&&!c.players[1].ready){coopTogglePack(c,msg.level);return}
+  if(msg.type==="rematch"&&c.phase==="end"){coopRematch(c);return}
+  if(msg.type==="ping"&&Number.isFinite(msg.sent)){coopSend(c,{type:"pong",sent:msg.sent,now:Date.now()});return}
+  if(c.phase==="lobby"&&msg.type==="profile"){c.players[1].name=coopName(msg.name,"Player 2");c.players[1].ready=Boolean(msg.ready);coopUpdateLobby(c)}
+  if(c.phase==="race"&&msg.type==="answer"&&msg.round===c.round){
+   const p=c.players[1],now=Date.now();if(msg.index!==p.index||p.index>=c.queue.length||![...ARTICLES,"unknown"].includes(msg.choice)||!Number.isFinite(msg.at)||msg.at<c.startAt||msg.at<p.unlockAt||msg.at>=c.endAt||now<c.startAt-COOP_GRACE||now>c.endAt+COOP_GRACE)return;
+   coopApply(c,1,msg.choice,msg.at);coopBoard(c,"race");
+   coopSend(c,{type:"ack",round:c.round,player:p});
+  }
+ }else{
+  if(msg.type==="chat"&&c.joined&&msg.message&&typeof msg.message.text==="string"&&[0,1].includes(msg.message.player)){
+   c.messages.push({player:msg.message.player,name:coopName(msg.message.name,"Player"),text:msg.message.text.slice(0,250)});if(c.messages.length>100)c.messages.shift();coopRenderChat(c);return;
+  }
+  if(msg.type==="lobby"&&["lobby","end"].includes(c.phase)&&Array.isArray(msg.players)&&msg.players.length===2){
+   if(!c.joined){c.offset=msg.now-Date.now();c.joined=true;c.attempts=0;clearTimeout(c.joinTimer);coopStartPresence(c);coopSend(c,{type:"ping",sent:Date.now()})}
+   c.levels=msg.levels;c.players=msg.players;coopLobby(c);
+  }else if(msg.type==="pong"&&Number.isFinite(msg.sent)&&Number.isFinite(msg.now)){c.offset=msg.now-(msg.sent+Date.now())/2}
+  else if(msg.type==="start")coopBegin(c,msg);
+  else if(msg.type==="progress"&&c.phase==="race"&&msg.round===c.round){c.players[0]={...msg.player};coopFlash(c,0,msg.outcome);coopBoard(c,"race")}
+  else if(msg.type==="ack"&&c.phase==="race"&&msg.round===c.round&&msg.player?.index===c.players[1].index){c.players[1]={...msg.player};coopBoard(c,"race")}
+  else if(msg.type==="final")coopResult(c,msg);
+ }
+}
+function coopConnect(c,conn){
+ c.conn=conn;
+ conn.on("data",msg=>{if(c.conn===conn)coopMessage(c,msg)});
+ conn.on("open",()=>{
+  if(coop!==c||c.conn!==conn)return;
+  if(c.self===1)coopSend(c,{type:"hello",version:COOP_VERSION,secret:c.secret,name:c.players[1].name});
+  else c.handshakeTimer=setTimeout(()=>{if(coop===c&&!c.joined&&c.conn===conn){c.conn=null;conn.close()}},6500);
+ });
+ const lost=()=>{
+  if(coop!==c||c.conn!==conn)return;c.conn=null;clearTimeout(c.handshakeTimer);
+  try{conn.close()}catch(e){}
+  if(c.joined)coopLost(c);
+  else if(c.self===1)coopRetryClaim(c);
+  else coopLobby(c);
+ };
+ conn.on("close",lost);conn.on("error",lost);
+}
+function coopPlayer(name){return{name,ready:false,score:0,index:0,wrong:0,skipped:0,unlockAt:0}}
+function coopSeat(c,self){
+ const name=coopName($("coop-nick").value,c.players[c.self]?.name||"Player "+(self+1));
+ c.self=self;c.joined=false;c.offset=0;c.players=[coopPlayer("Player 1"),coopPlayer("Player 2")];c.players[self].name=name;
+}
+function coopLost(c){
+ if(coop!==c||c.phase==="failed")return;
+ const wasCoordinator=c.self===0;
+ coopStopPresence(c);clearInterval(c.tick);clearTimeout(c.handshakeTimer);clearTimeout(c.joinTimer);
+ const conn=c.conn;c.conn=null;try{conn?.close()}catch(e){}
+ document.body.removeAttribute("data-gender");c.reveal=null;c.round=null;c.seen=null;c.messages=[];coopRenderChat(c);
+ c.waitMessage="The other player left. Invite someone or share the same link to reconnect.";c.attempts=0;
+ coopSeat(c,0);
+ if(wasCoordinator&&c.peer?.open!==false&&c.open){coopLobby(c);return}
+ // The remaining player claims the same rendezvous ID. If someone has
+ // already reclaimed it (e.g. on refresh), connect to that peer instead.
+ coopAttach(c,true);
+}
+function coopRetryClaim(c){
+ if(coop!==c||c.phase==="failed")return;
+ coopReleasePeer(c);coopLobby(c);
+ if(++c.attempts>7){coopFail(c,"Could not reconnect to this room. Try again using the same link.");return}
+ c.retryTimer=setTimeout(()=>{if(coop===c)coopAttach(c,true)},Math.min(1600,200*c.attempts));
+}
+function coopAttach(c,claim){
+ if(coop!==c)return;
+ coopReleasePeer(c);coopSeat(c,claim?0:1);coopLobby(c);
+ const Peer=c.Peer;
+ // The room ID lives in the invite, not with a particular player.
+ // Whichever peer currently owns this signaling ID coordinates the race;
+ // both players have identical lobby and rematch controls.
+ const opts={debug:0,secure:true},key="artikel-"+c.id,peer=claim?new Peer(key,opts):new Peer(opts);c.peer=peer;
+ const current=()=>coop===c&&c.peer===peer;
+ c.joinTimer=setTimeout(()=>{if(current()&&(!c.open||!claim&&!c.joined))coopRetryClaim(c)},8000);
+ peer.on("open",()=>{
+  if(!current())return;c.open=true;coopLobby(c);
+  if(claim){clearTimeout(c.joinTimer);c.attempts=0}
+  else {try{coopConnect(c,peer.connect(key,{reliable:true}))}catch(e){coopRetryClaim(c)}}
+ });
+ peer.on("connection",conn=>{
+  if(!current())return conn.close();
+  if(!claim||c.conn||c.joined||c.phase!=="lobby"){conn.on("open",()=>{conn.send({type:"reject"});setTimeout(()=>conn.close(),300)});return}
+  coopConnect(c,conn);
+ });
+ peer.on("error",err=>{
+  if(!current())return;
+  if(claim&&!c.open&&err.type==="unavailable-id"){coopAttach(c,false);return}
+  if(!claim&&!c.joined&&err.type==="peer-unavailable"){coopRetryClaim(c);return}
+  if(c.joined){coopLost(c);return}
+  coopFail(c,"Multiplayer connection failed. Check your internet connection and try again.");
+ });
+ peer.on("disconnected",()=>{
+  if(!current())return;
+  try{peer.reconnect()}catch(e){if(!c.joined)coopRetryClaim(c)}
+ });
+}
+async function openCoop(invite=null){
+ coopDispose(false);cancelSpeech();setScreen("coop");show("settings",false);
+ let c;try{
+ let nick="";try{nick=localStorage.getItem("artikel-coop-nick")||""}catch(e){}
+ c=coop={self:0,id:invite?invite[1]:coopToken(),secret:invite?invite[2]:coopToken(),phase:"lobby",open:false,joined:false,offset:0,messages:[],attempts:0,levels:state.levels.length?[...state.levels]:[...LEVELS],players:[coopPlayer("Player 1"),coopPlayer("Player 2")]};
+ c.players[0].name=coopName(nick,"Player 1");$("coop-nick").value=c.players[0].name;$("coop-link").value=coopURL(c);coopRememberURL(c);
+ text("coop-link-note",window.location.protocol==="file:"||["localhost","127.0.0.1"].includes(window.location.hostname)?"Local preview: open this link in another browser tab. A remote friend needs the published site.":"Only people with this link can join.");
+ coopLobby(c);coopRenderChat(c);$("coop-chat-input").value="";
+ c.Peer=await loadPeer();if(coop!==c)return;
+ coopAttach(c,true);
+ }catch(e){if(c&&coop===c)coopFail(c,e.message||"Unable to create a room.")}
+}
+function coopProfile(){
+ const c=coop;if(!c||c.phase!=="lobby")return;const p=c.players[c.self];p.name=coopName($("coop-nick").value,"Player "+(c.self+1));p.ready=false;try{localStorage.setItem("artikel-coop-nick",p.name)}catch(e){}
+ if(c.self===0)coopUpdateLobby(c);else{coopSend(c,{type:"profile",name:p.name,ready:false});coopLobby(c)}
+}
+$("start-coop").addEventListener("click",()=>openCoop());
+$("coop-retry").addEventListener("click",()=>{const c=coop;if(c)openCoop([null,c.id,c.secret]);else openCoop()});
+$("coop-copy").addEventListener("click",async()=>{try{await window.navigator.clipboard.writeText($("coop-link").value);text("coop-copy","Copied!");setTimeout(()=>text("coop-copy","Copy link"),1500)}catch(e){$("coop-link").focus();$("coop-link").select();text("coop-link-note","Link selected. Copy it using your browser.")}});
+$("coop-nick").addEventListener("change",coopProfile);
+$("coop-ready").addEventListener("click",()=>{
+ const c=coop;if(!c||c.phase!=="lobby"||!c.joined||!c.levels.length)return;const p=c.players[c.self];p.name=coopName($("coop-nick").value,"Player "+(c.self+1));p.ready=!p.ready;coopAudioUnlock();
+ if(c.self===0)coopUpdateLobby(c);else{coopSend(c,{type:"profile",name:p.name,ready:p.ready});coopLobby(c)}
+});
+document.querySelectorAll(".coop-pack").forEach(b=>b.addEventListener("click",()=>{
+ const c=coop;if(!c||c.phase!=="lobby"||!c.open||c.players[c.self].ready)return;const l=b.dataset.level;if(c.self===0)coopTogglePack(c,l);else if(c.joined)coopSend(c,{type:"pack-toggle",level:l});
+}));
+document.querySelectorAll(".coop-choice").forEach(b=>b.addEventListener("click",()=>coopAnswer(coop,b.dataset.article)));
+$("coop-skip").addEventListener("click",()=>coopAnswer(coop,"unknown"));
+$("coop-chat-form").addEventListener("submit",e=>{
+ e.preventDefault();const c=coop,raw=$("coop-chat-input").value.trim();if(!c||!c.joined||!["lobby","end"].includes(c.phase)||!raw)return;
+ if(c.self===0)coopPost(c,0,raw);else coopSend(c,{type:"chat-send",text:raw.slice(0,250)});
+ $("coop-chat-input").value="";
+});
+$("coop-rematch").addEventListener("click",()=>{const c=coop;if(!c||c.phase!=="end")return;if(c.self===0)coopRematch(c);else coopSend(c,{type:"rematch"})});
+
 document.addEventListener("keydown",e=>{
+ if(screen==="coop"){if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)){const a={a:"der",s:"die",d:"das",f:"unknown"}[e.key.toLowerCase()];if(a&&coop?.phase==="race"){e.preventDefault();coopAnswer(coop,a)}}return}
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||screen!=="run"||$("settings-dialog").open||["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName)||e.target.isContentEditable)return;
  const key=e.key.toLowerCase(),r=state.run;if(!r)return;
  if(r.mode==="quiz"){
@@ -2898,6 +3376,7 @@ document.addEventListener("keydown",e=>{
  if(key==="p"){e.preventDefault();speakCurrent("word")}else if(key==="e"&&(r.mode==="learn"||r.answer!==null)){e.preventDefault();speakCurrent("example")}
 });
 save();renderMenu();refreshVoiceUI();
+const invitation=coopInvite();if(invitation)openCoop(invitation);
 })();
 
 </script>
