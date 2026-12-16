@@ -1,0 +1,25 @@
+# Artikel.
+
+A local, offline German noun-gender trainer. Open index.html in Chrome, Safari, Firefox or another modern browser. No installation or server is required. The HTML embeds the entire deck and works on its own; vocabulary.js is an editable copy of the source deck.
+
+- A = der, S = die, D = das.
+- The answer reveals its actual article color: blue (der), red (die), green (das). A check or cross separately indicates correctness.
+- Press Space or Enter to advance.
+- Use Full screen for immersive practice. Progress is saved in browser local storage where supported.
+- Filter by A1, A2, B1 or all levels. Each level keeps its own noun progress.
+- Plurals appear after answering, when supplied by the dataset.
+- Incorrect answers recur after three other answers when possible. Correct scheduled reviews move through 1-, 3-, 7- and 30-day intervals. Four consecutive scheduled correct answers mark a noun mastered; mastered nouns return only for maintenance after 30 days. Extra practice is available when caught up and does not advance mastery before the next due date.
+- Track answer accuracy, consecutive correct answers, best answer streak and consecutive practice days in Settings.
+- Press P to hear the article and noun or E to hear the example. Autoplay after answering is enabled by default and can be disabled in Settings.
+- Audio uses the installed browser-accessible German text-to-speech voices only. Remote voices are deliberately excluded. There are no bundled audio recordings. If no local German voice is listed, use macOS System Settings > Accessibility > Read & Speak > System voice to add one and reload the trainer.
+- Settings > Reset all progress clears learning history and streaks after confirmation. The previous version recorded only aggregate totals, so those are retained separately without making up per-word mastery.
+
+## Vocabulary
+
+1,000 distinct single-article nouns from the A1–B1 portion of the Deutsch Karten dataset. Selection prioritizes level and corpus commonality, then retains the source's curriculum order. Entries with explicitly multiple articles and selected ambiguous, plural-only and proper-name entries were excluded. This is a practical learner-focused selection, not a definitive universal frequency ranking. The English gloss and bilingual examples are supplied by the source dataset; its English example translations were machine-translated and individual entries may have errors. German noun gender and plurals can vary by sense and region.
+
+Source: https://github.com/hasharmujahid/deutsch-karten
+Data: https://github.com/hasharmujahid/deutsch-karten/blob/main/out/german_vocab_a1_c2.csv
+License and upstream attribution: https://github.com/hasharmujahid/deutsch-karten/blob/main/LICENCE-DATA.md
+
+The A1–B1 word list, English glosses and examples originate in the Goethe-Institut learner vocabulary, packaged by https://github.com/voothi/20260716201616-german-5000 (MIT packaging; underlying list © Goethe-Institut). Plural information is from German Wiktionary contributors (CC BY-SA 4.0). Corpus commonality is derived from OpenSubtitles 2018 via https://github.com/hermitdave/FrequencyWords as credited by Deutsch Karten. The upstream data-license document expressly describes personal study and modification as permitted. This adaptation is for personal local study. Respect all upstream terms before redistributing.
