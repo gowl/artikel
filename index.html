@@ -538,6 +538,162 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 :root[data-theme=light] body:not([data-gender]) .coop-pack[aria-pressed=true]:hover:not(:disabled){background:var(--accent);filter:brightness(.93)}
 /* Keep the active noun (and its revealed article) on a single line. */
 #word,#coop-word{white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
+
+/* Phone layout: keep the desktop dashboard, but use a comfortable, single-column
+   flow at mobile widths. Small screens scroll naturally only when content needs it. */
+@media(max-width:700px){
+  .app,body[data-screen=menu] .app,body[data-screen=run] .app,body[data-screen=coop] .app{
+    padding: max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    gap:12px;
+  }
+  .top{gap:8px;align-items:center;flex:none;min-width:0}
+  .brand{font-size:clamp(25px,7vw,34px);white-space:nowrap;flex:none;letter-spacing:-.015em}
+  .top-actions{flex:0 1 auto;min-width:0;gap:4px;flex-wrap:nowrap}
+  .top .icon-only,.top .account-button{width:38px;height:38px;min-width:38px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;position:relative}
+  .top #end-run{min-height:38px;padding:5px 8px;white-space:nowrap;font-size:12px;flex:none}
+  .top .account-button #account-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #notice-count{z-index:1}
+  html:has(body[data-screen=menu]),html:has(body[data-screen=run]),html:has(body[data-screen=coop] #coop:not([data-phase=race])){
+    height:auto;overflow:auto;overscroll-behavior:auto
+  }
+  body[data-screen=menu],body[data-screen=run],body[data-screen=coop]:has(#coop:not([data-phase=race])){
+    height:auto;min-height:100dvh;overflow:visible
+  }
+  body[data-screen=menu] .app,body[data-screen=run] .app,body[data-screen=coop]:has(#coop:not([data-phase=race])) .app{
+    height:auto;min-height:100dvh
+  }
+  body[data-screen=menu] .menu{justify-content:flex-start;align-items:stretch;gap:10px;padding:0;margin:0 auto}
+  .dashboard-head{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .dashboard-head>div:first-child{order:2}
+  .dashboard-head .menu-title{font-size:clamp(22px,6.1vw,30px);letter-spacing:-.045em;line-height:1.15}
+  .level-group{order:1}
+  .level-card{padding:7px 10px;gap:4px;border-radius:12px}
+  .level-top strong{font-size:25px}
+  .level-detail b{font-size:13px}
+  .level-card p,.level-detail span{font-size:10px}
+  .dashboard-grid{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .practice-column,.filter-column{order:initial;width:100%;gap:6px;min-width:0}
+  .practice-column>.panel-title{display:none}
+  .panel-title{font-size:14px;line-height:1.15;margin:0}
+  .menu .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;grid-column:auto;grid-row:auto}
+  .menu .mode-grid .mode-card{min-height:69px;padding:8px 10px;align-items:flex-start;justify-content:center;border-radius:10px}
+  .menu .mode-card b{font-size:clamp(17px,4.6vw,23px);line-height:1.1;letter-spacing:-.035em}
+  .menu .mode-copy>span{display:block;font-size:11px;font-weight:550;line-height:1.25}
+  .menu .mode-card.multiplayer-launch{min-height:43px;padding:7px 10px;margin:0;border-radius:10px}
+  .menu .multiplayer-launch .mode-copy{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  .menu .multiplayer-launch .mode-copy>span{font-size:11px;max-width:48%;text-align:right}
+  .menu .resume{padding:5px 9px;font-size:11px;gap:8px;min-height:34px}
+  .menu .resume .resume-label{padding:5px 9px;white-space:nowrap}
+  .filter-panel{padding:7px 9px;gap:5px;border-radius:10px}
+  .filter-heading{font-size:11px;gap:5px;line-height:1.2}
+  .filter-heading .section-label,.menu .section-label{font-size:12px;margin:0;white-space:nowrap}
+  .menu .pack-row{gap:5px}
+  .menu .pack{flex:1;min-width:0;padding:5px 2px;border-radius:7px;min-height:37px}
+  .menu .pack strong{font-size:15px}
+  .menu .pack small{display:block;font-size:9px;line-height:1.1;white-space:nowrap;margin-top:1px}
+  .menu .library-shortcut{font-size:11px;min-height:28px;padding:5px 8px}
+  .menu .counter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .menu .counter{min-height:46px;padding:5px 8px;border-radius:8px}
+  .menu .counter strong{font-size:21px;line-height:1.05;margin-top:2px}
+  .menu .counter .counter-label{font-size:11px}
+  .menu .counter::after{right:33px;font-size:42px}
+  .selection-mark{top:5px;right:6px;width:13px;height:13px}
+  .counter-browse{opacity:1;pointer-events:auto;width:27px;height:27px;right:5px;bottom:4px;z-index:1}
+  .range-wrap{padding:0 5px}
+  .range-wrap input{height:22px}
+  .range-dots button{font-size:10px;min-width:25px;padding:2px 0}
+  .range-dots button::before{width:7px;height:7px}
+  .menu .menu-bottom{margin:0;display:block}
+  .menu .go-button{min-height:46px;font-size:19px;border-radius:10px}
+  /* Practice stays full-height but revealed explanations can scroll on small phones. */
+  .run{grid-template-rows:minmax(min-content,1fr) auto;gap:10px;min-height:0}
+  .run-main{min-height:auto;gap:10px;padding:10px 0}
+  .run-main:has(.word-details:not([hidden])){gap:9px;padding-block:8px}
+  .run .word{font-size:clamp(30px,min(var(--word-size,13vw),20dvh),95px);letter-spacing:-.055em}
+  .revealed .run .word,.learning-mode .run .word{font-size:clamp(28px,min(var(--answer-size,9vw),13dvh),74px)}
+  .run .meaning{font-size:clamp(15px,4vw,20px)}
+  .run .explanation,.run .plural,.run .example-de,.run .example-en{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  .run .gender-tip{font-size:13px;line-height:1.35}
+  .run .example-line{gap:7px}
+  .run .example-line .audio-icon{width:32px;height:32px}
+  .run .choice,.coop[data-phase=race] .coop-choice{min-height:62px;padding:10px;justify-content:center;font-size:30px}
+  .run .status-choice{min-height:46px;font-size:16px;justify-content:center}
+  .run .unknown,.run .next,.coop[data-phase=race] .coop-skip{min-height:46px;justify-content:center;padding:10px}
+  .run kbd,.coop kbd{display:none}
+  .run .run-footer{gap:8px}
+  .run .run-meta{gap:8px}
+  .run-count{font-size:12px;column-gap:5px;row-gap:2px}
+  .run-count strong{font-size:17px}
+  .run .streak-number{font-size:26px}
+  .streak-label{font-size:10px}
+  /* Room flows from top to bottom; no clipped or vertically centered lobby. */
+  .coop:is([data-phase=lobby],[data-phase=end]){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:visible;gap:12px}
+  .coop:is([data-phase=lobby],[data-phase=end]) .coop-lobby{width:100%;margin:0;gap:10px;flex:none}
+  .coop[data-phase=lobby] .coop-chat,.coop[data-phase=end] .coop-chat{height:clamp(145px,26dvh,230px);min-height:145px;max-height:none;flex:none;gap:8px;padding:10px}
+  .coop-chat h2{display:block;font-size:14px}
+  .coop-chat-log{min-height:30px}
+  .coop-chat-compose input{font-size:16px;min-height:40px}
+  .coop-chat-compose button{min-height:40px}
+  .room-code-header{flex-wrap:nowrap;justify-content:space-between;gap:6px}
+  .room-code-header h1{font-size:clamp(19px,5.6vw,31px);white-space:nowrap;letter-spacing:-.04em}
+  #coop-copy{min-height:36px;font-size:11px;padding:7px 9px;white-space:nowrap}
+  .coop-mode-grid{width:100%;max-width:none;gap:8px}
+  .coop-mode-grid .mode-card{aspect-ratio:auto;min-height:128px;padding:12px 10px;border-radius:10px}
+  .coop-mode-grid .mode-card div{gap:7px}
+  .coop-mode-grid .mode-card b{font-size:clamp(18px,5vw,25px)}
+  .coop-mode-grid .mode-card span{font-size:12px;line-height:1.3}
+  .coop-lobby .section-label{font-size:13px;margin:0 0 5px}
+  .coop-lobby .coop-packs,.coop-lobby .pack-row{gap:5px}
+  .coop-lobby .coop-pack{min-height:40px;min-width:0;padding:6px 2px;font-size:16px}
+  .coop-ready{min-height:44px}
+  .lobby-players{gap:8px}
+  .room-player-header h2{font-size:15px}
+  #coop-invite-friend{min-height:36px;font-size:12px}
+  .lobby-players .coop-player{min-height:36px;padding:7px 9px}
+  .coop[data-phase=race] .coop-race{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:9px}
+  .coop[data-phase=race] .coop-race-top>div:first-child{padding-top:2px}
+  .coop[data-phase=race] .coop-timer{font-size:clamp(36px,12vw,59px)}
+  .coop[data-phase=race] #coop-race-board{width:100%;gap:4px}
+  .coop[data-phase=race] .coop-word-area .word{font-size:clamp(28px,min(var(--word-size,14vw),20dvh),96px);letter-spacing:-.055em}
+  .coop[data-phase=race] .coop-feedback{font-size:15px}
+  .coop[data-phase=race] #coop-race-board .coop-player{padding:5px 7px;min-height:29px;font-size:12px}
+  .coop[data-phase=race] #coop-race-board .coop-player strong{font-size:15px}
+  /* Secondary screens and dialogs have normal page flow and readable touch targets. */
+  .library,.tips,.results{padding-top:2px;gap:12px}
+  .lib-toolbar{gap:8px}
+  .lib-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:5px}
+  .lib-tab{padding:8px 3px;min-height:36px;font-size:13px}
+  .lib-search{min-width:0;width:100%;flex:1 1 100%;font-size:16px}
+  .word-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+  .word-card{padding:12px}
+  .word-card h2{overflow-wrap:anywhere}
+  .status-icons{gap:6px}
+  .status-icon{width:32px;height:34px}
+  .dialog{width:min(480px,calc(100% - 24px));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:16px;overscroll-behavior:contain}
+  .dialog-header{margin-bottom:14px}
+  .dialog input:not([type=checkbox]),.dialog select{min-width:0;font-size:16px}
+  .dialog .small-btn{min-height:36px}
+  #coop-entry .multiplayer-actions{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px}
+  #coop-entry .multiplayer-action{font-size:clamp(13px,3.8vw,16px);padding:10px 7px}
+  #coop-entry #coop-join-form input{font-size:18px}
+}
+@media(max-width:360px){
+  .top .icon-only,.top .account-button{width:33px;height:36px;min-width:33px}
+  .top-actions{gap:3px}
+  .brand{font-size:24px}
+  .top #end-run{padding-inline:6px;font-size:11px}
+  .menu .mode-grid .mode-card{padding:8px;min-height:70px}
+  .menu .mode-copy>span{font-size:10.5px}
+  .menu .pack small{font-size:8px}
+  .room-code-header h1{font-size:19px}
+  #coop-copy{padding:6px;font-size:10px}
+  .room-code-header{gap:5px}
+}
+@media(max-width:700px) and (max-height:560px){
+  .coop[data-phase=race] .coop-choice,.run .choice{min-height:46px;padding:7px;font-size:24px}
+  .coop[data-phase=race] .coop-skip,.run .unknown,.run .next{min-height:38px;padding:6px}
+  .coop[data-phase=race] .coop-word-area .word{font-size:clamp(24px,8vh,48px)}
+}
 </style>
 </head>
 <body>
