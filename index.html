@@ -173,7 +173,7 @@ body[data-screen="coop"] .app{height:100dvh;min-height:0;gap:clamp(8px,2dvh,24px
 .coop-player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:clamp(8px,1.6dvh,16px);border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:650;min-width:0}
 .coop-player span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .coop-player strong{font-variant-numeric:tabular-nums;white-space:nowrap}
-.coop-player[data-self=true]{border-color:#ffffff75}.coop-player[data-ready=true] strong{color:#77d9a0}
+.coop-player[data-self=true]{border-color:#ffffff75}.coop-player[data-ready=true] strong{color:#d2f66c}
 .coop-ready{width:100%}.coop-race{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
 .coop-race-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .coop-race-top .coop-board{width:min(36vw,300px)}.coop-race-top .coop-player strong,.coop-end .coop-player strong{font-size:clamp(20px,4dvh,35px);line-height:1}
@@ -332,7 +332,7 @@ body:has(dialog[open]) .resume::after,body:has(dialog[open]) .next.ready{animati
 :root[data-theme=light] body:not([data-gender]) .tip-card[data-article=der] strong{color:#164da8}
 :root[data-theme=light] body:not([data-gender]) .tip-card[data-article=das] strong{color:#167347}
 :root[data-theme=light] body:not([data-gender]) .coop-player[data-self=true]{border-color:#697a6d}
-:root[data-theme=light] body:not([data-gender]) .coop-player[data-ready=true] strong{color:#167347}
+:root[data-theme=light] body:not([data-gender]) .coop-player[data-ready=true] strong{color:#507323}
 :root[data-theme=light] body:not([data-gender]) .coop-player[data-flash=right],:root[data-theme=light] body:not([data-gender]) .coop-player[data-flash=wrong]{color:#fff}
 :root[data-theme=light] body:not([data-gender]) .coop-chat-message[data-self=true]{border:1px solid var(--line)}
 :root[data-theme=light] body:not([data-gender]) .coop-timer.urgent{color:#aa303e}
@@ -373,7 +373,7 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 @media(max-width:700px){.coop:is([data-phase=lobby],[data-phase=end]){display:flex;flex-direction:column;align-items:stretch;overflow:auto}.coop:is([data-phase=lobby],[data-phase=end]) .coop-chat{min-height:110px;max-height:150px}.coop:is([data-phase=lobby],[data-phase=end]) #coop-friends-panel{max-height:150px}.coop-lobby{gap:5px}}
 
 /* Dashboard and room refinements */
-.brand{font-size:clamp(34px,4.2vw,48px);font-weight:900;letter-spacing:-.088em;line-height:1}
+.brand{font-size:clamp(34px,4.2vw,48px);font-weight:900;letter-spacing:-.015em;line-height:1}
 .brand .brand-i{position:relative;color:inherit;display:inline-block}
 .brand .brand-i::before{content:"";position:absolute;left:54%;top:14%;width:.13em;height:.13em;background:var(--accent);border-radius:50%;transform:translateX(-50%)}
 .brand .brand-dot{color:var(--accent)}
@@ -451,7 +451,7 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 .coop-mode-grid .mode-card[aria-pressed=true],:root[data-theme=light] .coop-mode-grid .mode-card[aria-pressed=true],.coop-ready{background:#d2f66c;color:#18210e;border-color:#d2f66c}
 .coop-mode-grid .mode-card[aria-pressed=true]:hover,.coop-ready:hover:not(:disabled){background:#c2e663;color:#18210e}
 .coop-ready:disabled{opacity:.55}
-.coop-player[data-self=true],:root[data-theme=light] body:not([data-gender]) .coop-player[data-self=true]{border:2px solid #77d9a0}
+.coop-player[data-self=true],:root[data-theme=light] body:not([data-gender]) .coop-player[data-self=true]{border:2px solid #d2f66c}
 .coop-chat-message[data-self=true],:root[data-theme=light] body:not([data-gender]) .coop-chat-message[data-self=true]{background:#d2f66c;color:#18210e;border:0}
 .player-hover{display:flex;flex-direction:column;align-items:stretch;gap:8px;top:0;left:auto;right:100%;width:242px;max-width:70vw;padding:14px;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0005;font-weight:500;z-index:20}
 .player-card-name{font-size:17px;font-weight:800;overflow-wrap:anywhere}
@@ -522,6 +522,10 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
  .coop[data-phase=race] #coop-race-board .coop-player strong{font-size:14px}
 }
 
+
+.coop[data-phase=lobby] .coop-player[data-ready=true] > strong{color:#d2f66c}
+.coop[data-phase=lobby] .coop-player[data-ready=true] > strong::before{content:"✓";margin-right:5px;color:#d2f66c}
+:root[data-theme=light] body:not([data-gender]) .coop[data-phase=lobby] .coop-player[data-ready=true] > strong{background:#26331e;color:#d2f66c;padding:3px 7px;border-radius:6px}
 </style>
 </head>
 <body>
@@ -3336,7 +3340,7 @@ function counters(){const p=pool(),c={new:0,known:0,learning:0,ignore:0};p.forEa
 function setScreen(name){
  screen=name;document.body.dataset.screen=name;document.body.removeAttribute("data-gender");document.body.classList.remove("revealed","learning-mode");
  for(const s of ["menu","run","results","library","tips","coop"])show(s,s===name);
- show("home",name==="menu");show("menu-back",name!=="menu");show("end-run",name==="run");show("settings",name!=="coop");show("notifications",name!=="run"&&!(name==="coop"&&coop?.phase==="race"));show("friends",name!=="run");show("account",name==="menu"||name==="library"||name==="tips"||name==="results"||name==="coop");updateStorageWarning();
+ show("home",name==="menu");show("menu-back",name!=="menu");show("end-run",name==="run");show("settings",name!=="coop");show("notifications",name!=="coop");show("friends",name!=="coop");show("account",name==="menu"||name==="library"||name==="tips"||name==="results"||name==="coop");updateStorageWarning();
 }
 function renderMenu(){
  setScreen("menu");
@@ -3752,7 +3756,7 @@ function coopPlayer(name,uid="",level=null,stats={}){return{name:coopName(name,"
 function ownPlayer(){return coopPlayer(cloud.user?accountNick():guestNick(),cloud.user?.uid||"",currentLevel(),ownStats())}
 function coopPlayers(c){return c.players.map((p,i)=>p?i:-1).filter(i=>i>=0)}
 function coopSend(c,msg,seat=null){const links=c.self===0?(seat===null?[...c.links.values()]:[c.links.get(seat)]):[c.conn];for(const conn of links)if(conn?.open)try{conn.send(msg)}catch(e){}}
-function coopChat(c,visible){$("coop").dataset.phase=c.phase;show("coop-lobby-players",c.phase==="lobby");show("coop-invite-row",["lobby","end"].includes(c.phase));show("notifications",c.phase!=="race");show("friends",true);show("coop-chat",visible);show("coop-review",c.phase==="end");if(c.phase!=="lobby"&&$("coop-invite-dialog").open)$("coop-invite-dialog").close();$("coop-chat-input").disabled=!c.joined||!visible;$("coop-chat-send").disabled=!c.joined||!visible}
+function coopChat(c,visible){$("coop").dataset.phase=c.phase;show("coop-lobby-players",c.phase==="lobby");show("coop-invite-row",["lobby","end"].includes(c.phase));show("notifications",false);show("friends",false);show("coop-chat",visible);show("coop-review",c.phase==="end");if(c.phase!=="lobby"&&$("coop-invite-dialog").open)$("coop-invite-dialog").close();$("coop-chat-input").disabled=!c.joined||!visible;$("coop-chat-send").disabled=!c.joined||!visible}
 function coopRenderChat(c){const log=$("coop-chat-log"),rows=c.messages.map(m=>{const row=document.createElement("div");row.className="coop-chat-message";row.dataset.self=String(m.player===c.self);row.setAttribute("aria-label",m.name+": "+m.text);row.textContent=rowsLabel(c,m);return row});if(!rows.length){const empty=document.createElement("p");empty.className="coop-chat-empty";empty.textContent="No messages yet.";rows.push(empty)}log.replaceChildren(...rows);log.scrollTop=log.scrollHeight}
 function rowsLabel(c,m){return m.player===c.self?m.text:m.name+": "+m.text}
 function coopPost(c,i,raw){if(!c.players[i]||typeof raw!=="string"||!["lobby","end"].includes(c.phase))return;const value=raw.trim().slice(0,250);if(!value)return;const m={player:i,name:c.players[i].name,text:value};c.messages.push(m);if(c.messages.length>100)c.messages.shift();coopRenderChat(c);coopSend(c,{type:"chat",message:m})}
@@ -3937,10 +3941,10 @@ function renderSocial(){loadNotices();const self=cloud.user?.uid||"",incoming=so
  for(const n of noticeEvents)news.appendChild(socialRow(n.message+" · "+new Date(n.at).toLocaleDateString()));
  if(!list.children.length)list.appendChild(socialRow(self?"No friends yet. Share your friend ID or add a player in a lobby.":"Sign in to use friends and invitations."));
  if(!lobby.children.length)lobby.appendChild(socialRow(self?"No friends yet. Add a player to invite them next time.":"Sign in to invite friends."));
- if(!news.children.length)news.appendChild(socialRow("No notifications yet"));refreshPresenceDots();
+ if(!news.children.length)news.appendChild(socialRow("You have no new notifications"));refreshPresenceDots();
  if(coop&&["lobby","race","end"].includes(coop.phase))coopBoard(coop,coop.phase);
 }
-function openSocial(tab){if(coop?.phase==="race"&&tab==="news")return;const id=tab==="news"?"notifications-dialog":"friends-dialog",other=tab==="news"?"friends-dialog":"notifications-dialog";if($(other).open)$(other).close();if(tab==="news"){noticeEvents.forEach(n=>n.read=true);saveNotices()}renderSocial();if(!$(id).open)$(id).showModal()}
+function openSocial(tab){if(screen==="coop")return;const id=tab==="news"?"notifications-dialog":"friends-dialog",other=tab==="news"?"friends-dialog":"notifications-dialog";if($(other).open)$(other).close();if(tab==="news"){noticeEvents.forEach(n=>n.read=true);saveNotices()}renderSocial();if(!$(id).open)$(id).showModal()}
 $("notifications").addEventListener("click",()=>openSocial("news"));$("friends").addEventListener("click",()=>openSocial("friends"));$("coop-invite-friend").addEventListener("click",()=>{if(coop?.phase!=="lobby")return;text("coop-invite-status","");renderSocial();$("coop-invite-dialog").showModal()});$("coop-invite-close").addEventListener("click",()=>$("coop-invite-dialog").close());$("close-friends").addEventListener("click",()=>$("friends-dialog").close());$("close-notifications").addEventListener("click",()=>$("notifications-dialog").close());
 for(const id of ["coop-entry","coop-invite-dialog","notifications-dialog","friends-dialog","settings-dialog","account-dialog"]){
  const dialog=$(id);let outsideStart=false;
