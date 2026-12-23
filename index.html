@@ -468,6 +468,37 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 @media(max-width:700px){.coop[data-phase=lobby]{overflow:auto;gap:12px}.coop[data-phase=lobby] .coop-chat{height:170px;max-height:170px;flex:none}.coop-mode-grid .mode-card{min-height:48px;padding:8px}.room-player-header h2 strong{font-size:20px}.lobby-players .player-hover,.coop-end .player-hover{top:calc(100% - 1px);right:0;left:auto}.coop-race .player-hover{width:min(200px,65vw)}}
 @media(max-height:600px) and (min-width:701px){.coop[data-phase=lobby]{overflow:auto}.coop-mode-grid .mode-card{min-height:45px;padding:6px 10px}.coop-mode-grid .mode-card b{font-size:15px}.room-code-header h1{font-size:30px}}
 
+
+/* Spacious text-only mode cards and separate social dialogs. */
+.menu .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.menu .mode-grid .mode-card{min-height:clamp(70px,17dvh,148px);padding:clamp(9px,2dvh,20px);align-items:flex-start;justify-content:center}
+.menu .mode-card b{font-size:clamp(19px,2.4vw,30px);line-height:1.08}
+.menu .mode-copy>span{display:block;font-size:clamp(12px,1.3vw,16px);font-weight:550;line-height:1.35;opacity:.85}
+.menu .mode-card.multiplayer-launch{background:#fff;color:#111;border-color:#fff;min-height:clamp(47px,9dvh,78px);padding:10px 16px}
+.menu .mode-card.multiplayer-launch:hover:not(:disabled){background:#e8e8e8;color:#111;border-color:#e8e8e8}
+:root[data-theme=light] .menu .mode-card.multiplayer-launch{background:#161817;color:#fff;border-color:#161817}
+:root[data-theme=light] .menu .mode-card.multiplayer-launch:hover:not(:disabled){background:#303331;color:#fff;border-color:#303331}
+.room-code-header{justify-content:flex-start;gap:14px}
+.coop-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,600px,80dvh)}
+.coop-mode-grid .mode-card{aspect-ratio:1;min-height:0;align-items:flex-start;justify-content:center;flex-direction:column;padding:clamp(12px,2vw,24px)}
+.coop-mode-grid .mode-card div{gap:12px}
+.coop-mode-grid .mode-card b{font-size:clamp(22px,3vw,38px);line-height:1.05;letter-spacing:-.05em}
+.coop-mode-grid .mode-card span{font-size:clamp(14px,1.5vw,19px);font-weight:650;line-height:1.35;opacity:.9}
+.coop-player[data-self=false] strong,.coop-player[data-self=false]>span{color:#fff}
+:root[data-theme=light] body:not([data-gender]) .coop-player[data-self=false]:not([data-flash=right]):not([data-flash=wrong])>strong,:root[data-theme=light] body:not([data-gender]) .coop-player[data-self=false]:not([data-flash=right]):not([data-flash=wrong])>span{color:#171a18}
+.dialog-header .dialog-close{width:36px;height:36px;padding:0;display:grid;place-items:center;line-height:1;font-size:0;flex:none;position:relative}
+.dialog-header .dialog-close::before,.dialog-header .dialog-close::after{content:"";width:14px;height:2px;border-radius:2px;background:currentColor;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg)}
+.dialog-header .dialog-close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+#coop-entry .dialog-header{min-height:36px}
+#coop-entry .dialog-close{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+#friends-list-heading{margin:18px 0 3px}
+#friend-id{overflow-wrap:anywhere}
+.friend-presence{display:inline-flex;align-items:center;gap:8px}
+.friend-presence::before{content:"";width:9px;height:9px;border-radius:50%;background:#929994;flex:none}
+.friend-presence[data-online=true]::before{background:#6cdb92}
+@media(max-width:700px){.menu .mode-grid{grid-template-columns:1fr;gap:5px}.menu .mode-grid .mode-card{min-height:clamp(43px,8.5dvh,68px);padding:6px 9px}.menu .mode-card b{font-size:clamp(16px,4vw,21px)}.menu .mode-copy>span{font-size:11px;display:none}.coop-mode-grid{width:100%;max-width:520px}.coop-mode-grid .mode-card{padding:10px}.coop-mode-grid .mode-card b{font-size:clamp(18px,5vw,27px)}.coop-mode-grid .mode-card span{font-size:clamp(12px,3.3vw,16px)}.room-code-header{gap:8px}}
+@media(max-height:500px) and (min-width:701px){.menu .mode-grid .mode-card{min-height:48px;padding:5px 10px}.menu .mode-card b{font-size:19px}.menu .mode-copy>span{font-size:11px}.coop-mode-grid{width:min(100%,66dvh)}.coop-mode-grid .mode-card b{font-size:18px}.coop-mode-grid .mode-card span{font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -488,12 +519,12 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
     <div class="level-group"><div class="level-card" title="XP per Known word: A1 10, A2 15, B1 20, B2 30, C1 40. Each next level requires 25 more XP."><div class="level-top"><div><span class="section-label">Your level</span><strong id="level-number">1</strong><span class="level-max">Level</span></div><div class="level-detail"><b id="level-known">0 XP</b><span id="level-words">0 words known</span></div></div><progress id="level-bar" max="100" value="0" aria-label="Progress toward next level"></progress><p id="level-next"></p></div></div></div>
   <div class="dashboard-grid">
     <div class="practice-column"><h2 class="panel-title">Solo practice</h2><div class="mode-grid">
-      <button class="mode-card primary" id="start-quiz"><span class="mode-icon" id="icon-quiz"></span><span class="mode-copy"><b>Quiz</b><span>Challenge yourself and see how many words you get right!</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
-      <button class="mode-card" id="start-learn"><span class="mode-icon" id="icon-learn"></span><span class="mode-copy"><b>Learning</b><span>Explore new words without the pressure of a quiz</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
-      <button class="mode-card" id="start-review"><span class="mode-icon" id="icon-review"></span><span class="mode-copy"><b>Review</b><span id="review-count">Work on the words you're learning!</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
-      <button class="mode-card" id="start-tips"><span class="mode-icon" id="icon-tips"></span><span class="mode-copy"><b>Tips</b><span>Learn the different patterns</span></span><span class="mode-arrow" aria-hidden="true">→</span></button>
+      <button class="mode-card primary" id="start-quiz"><span class="mode-copy"><b>Quiz</b><span>Challenge yourself and see how many words you get right!</span></span></button>
+      <button class="mode-card" id="start-learn"><span class="mode-copy"><b>Learning</b><span>Explore new words without the pressure of a quiz</span></span></button>
+      <button class="mode-card" id="start-review"><span class="mode-copy"><b>Review</b><span id="review-count">Work on the words you're learning!</span></span></button>
+      <button class="mode-card" id="start-tips"><span class="mode-copy"><b>Tips</b><span>Learn the different patterns</span></span></button>
 
-    </div>      <button class="mode-card multiplayer-launch" id="start-coop"><span class="mode-icon" id="icon-coop"></span><span class="mode-copy"><b>Multiplayer</b><span>Compete with up to 4 players.</span></span><span class="multiplayer-chevron" aria-hidden="true">↗</span></button><button class="resume" id="resume-row" type="button" hidden><span id="resume-text"></span><span class="resume-label">Resume</span></button></div>
+    </div>      <button class="mode-card multiplayer-launch" id="start-coop"><span class="mode-copy"><b>Multiplayer</b><span>Compete with up to 4 players.</span></span></button><button class="resume" id="resume-row" type="button" hidden><span id="resume-text"></span><span class="resume-label">Resume</span></button></div>
     <div class="filter-column"><h2 class="panel-title">Session setup</h2>
       <div class="filter-panel"><div class="filter-heading"><span class="section-label">Vocabulary packs</span><span id="progress-label"></span></div><div class="pack-row" id="pack-row">
         <button class="pack" data-level="A1" aria-pressed="true"><strong>A1</strong><small id="pack-A1"></small></button>
@@ -549,7 +580,7 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
  <div id="coop-lobby" class="coop-lobby">
   <p class="intro" id="coop-message" role="status">Creating your private room…</p>
 
-  <div><span class="section-label">Game mode</span><div class="coop-mode-grid"><button class="mode-card" id="coop-crunch"><span class="room-mode-icon" aria-hidden="true">◷</span><div><b>Time Crunch</b><span>Get as many correct answers as possible in 60 seconds.</span></div></button><button class="mode-card" id="coop-survival"><span class="room-mode-icon" aria-hidden="true">↗</span><div><b>Survival</b><span>Earn 2 extra seconds per correct answer. Last player standing wins.</span></div></button></div></div><div><span class="section-label">Vocabulary packs</span><div class="pack-row" id="coop-packs">
+  <div><span class="section-label">Game mode</span><div class="coop-mode-grid"><button class="mode-card" id="coop-crunch"><div><b>Time Crunch</b><span>Get as many correct answers as possible in 60 seconds.</span></div></button><button class="mode-card" id="coop-survival"><div><b>Survival</b><span>Earn 2 extra seconds per correct answer. Last player standing wins.</span></div></button></div></div><div><span class="section-label">Vocabulary packs</span><div class="pack-row" id="coop-packs">
    <button class="coop-pack" data-level="A1">A1</button><button class="coop-pack" data-level="A2">A2</button><button class="coop-pack" data-level="B1">B1</button><button class="coop-pack" data-level="B2">B2</button><button class="coop-pack" data-level="C1">C1</button>
   </div></div>
 
@@ -596,11 +627,12 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
   <div class="pagination"><button class="small-btn" id="lib-prev">Previous</button><span id="lib-page"></span><button class="small-btn" id="lib-next">Next</button></div>
 </section>
 </div>
-<dialog class="dialog multiplayer-dialog" id="coop-entry" aria-labelledby="coop-entry-title"><div class="dialog-header"><h2 id="coop-entry-title">Multiplayer</h2><button class="small-btn" id="coop-entry-close" aria-label="Close multiplayer">×</button></div><div class="multiplayer-actions"><button id="coop-create" class="action-primary multiplayer-action"><span class="multiplayer-symbol" aria-hidden="true">+</span>Host a game</button><span class="multiplayer-or">or</span><form id="coop-join-form"><input id="coop-code-input" maxlength="4" placeholder="Code" aria-label="Four-letter lobby code" autocomplete="off" required><button class="action-primary multiplayer-action" type="submit">Join a game</button></form></div><p id="coop-entry-error" role="status" hidden></p></dialog>
-<dialog class="dialog" id="coop-invite-dialog" aria-labelledby="coop-invite-title"><div class="dialog-header"><h2 id="coop-invite-title">Invite a friend</h2><button class="small-btn" id="coop-invite-close" aria-label="Close invitations">×</button></div><p id="coop-invite-status" role="status"></p><div id="coop-friend-list"></div></dialog>
-<dialog class="dialog" id="social-dialog"><div class="dialog-header"><h2>Social</h2><button class="small-btn" id="close-social">Done</button></div><div class="settings-tabs"><button id="social-news-tab">Notifications</button><button id="social-friends-tab">Friends</button></div><p id="social-status" role="status"></p><section id="social-news-section"><div id="notification-list"></div></section><section id="social-friends-section" hidden><label class="section-label">Your friend ID</label><div class="social-row"><span id="friend-id"></span><button class="small-btn" id="copy-friend-id">Copy</button></div><form id="add-friend-form" class="coop-input-row"><input id="friend-input" placeholder="Friend ID" aria-label="Friend ID"><button class="small-btn" type="submit">Add friend</button></form><div id="friend-list"></div></section></dialog>
+<dialog class="dialog multiplayer-dialog" id="coop-entry" aria-labelledby="coop-entry-title"><div class="dialog-header"><h2 id="coop-entry-title">Multiplayer</h2><button class="small-btn dialog-close" id="coop-entry-close" aria-label="Close multiplayer">×</button></div><div class="multiplayer-actions"><button id="coop-create" class="action-primary multiplayer-action"><span class="multiplayer-symbol" aria-hidden="true">+</span>Host a game</button><span class="multiplayer-or">or</span><form id="coop-join-form"><input id="coop-code-input" maxlength="4" placeholder="Code" aria-label="Four-letter lobby code" autocomplete="off" required><button class="action-primary multiplayer-action" type="submit">Join a game</button></form></div><p id="coop-entry-error" role="status" hidden></p></dialog>
+<dialog class="dialog" id="coop-invite-dialog" aria-labelledby="coop-invite-title"><div class="dialog-header"><h2 id="coop-invite-title">Invite a friend</h2><button class="small-btn dialog-close" id="coop-invite-close" aria-label="Close invitations">×</button></div><p id="coop-invite-status" role="status"></p><div id="coop-friend-list"></div></dialog>
+<dialog class="dialog" id="notifications-dialog" aria-labelledby="notifications-title"><div class="dialog-header"><h2 id="notifications-title">Notifications</h2><button class="small-btn dialog-close" id="close-notifications" aria-label="Close notifications">×</button></div><p id="notification-status" role="status"></p><div id="notification-list"></div></dialog>
+<dialog class="dialog" id="friends-dialog" aria-labelledby="friends-title"><div class="dialog-header"><h2 id="friends-title">Friends</h2><button class="small-btn dialog-close" id="close-friends" aria-label="Close friends">×</button></div><p id="social-status" role="status"></p><section id="social-friends-section"><label class="section-label">Your friend ID</label><div class="social-row"><span id="friend-id"></span><button class="small-btn" id="copy-friend-id">Copy</button></div><form id="add-friend-form" class="coop-input-row"><input id="friend-input" placeholder="Friend ID" aria-label="Friend ID"><button class="small-btn" type="submit">Add friend</button></form></section><h3 id="friends-list-heading" hidden>Friends</h3><div id="friend-list"></div></dialog>
 <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
-  <div class="dialog-header"><h2 id="settings-title">Settings</h2><button class="small-btn" id="close-settings">Done</button></div>
+  <div class="dialog-header"><h2 id="settings-title">Settings</h2><button class="small-btn dialog-close" id="close-settings" aria-label="Close settings">×</button></div>
   <div class="settings-tabs settings-tablist" role="tablist" aria-label="Settings"><button id="settings-general-tab" role="tab" aria-selected="true" aria-controls="settings-general">General</button><button id="settings-data-tab" role="tab" aria-selected="false" aria-controls="settings-data">Data</button></div>
   <div id="settings-general" role="tabpanel" aria-labelledby="settings-general-tab"><section><h3>Appearance</h3><div class="theme-options"><button class="small-btn" id="theme-dark" aria-pressed="true">Dark</button><button class="small-btn" id="theme-light" aria-pressed="false">Light</button></div></section>
   <section><h3>Sound</h3><label><input id="sound-effects" type="checkbox" checked> Answer and session sounds</label><label><input id="autoplay" type="checkbox" checked> Automatically pronounce answers and learning cards</label><label for="voice-select">Offline German voice</label><select id="voice-select"></select><p id="voice-hint"></p></section>
@@ -608,9 +640,9 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
   <section id="settings-data" role="tabpanel" aria-labelledby="settings-data-tab" hidden><h3>Progress backups</h3><button class="small-btn" id="export-progress">Download progress backup</button><button class="small-btn" id="export-previous" hidden>Download previous saved copy</button><button class="small-btn" id="export-cloud-backup" hidden>Download previous cloud copy</button><button class="small-btn" id="restore-progress">Restore from backup</button><input id="restore-file" type="file" accept=".json,application/json" hidden><button class="danger" id="restart">Reset all progress</button></section>
 </dialog>
 <dialog class="dialog account-dialog" id="account-dialog" aria-labelledby="account-title">
-  <div class="dialog-header"><h2 id="account-title">Your account</h2><button class="small-btn" id="close-account">Done</button></div>
+  <div class="dialog-header"><h2 id="account-title">Your account</h2><button class="small-btn dialog-close" id="close-account" aria-label="Close account">×</button></div>
   <section id="account-profile" hidden><h3>Nickname</h3><p>This is the name other players see in Multiplayer.</p><div class="nickname-row"><input id="account-nickname" maxlength="24" autocomplete="off" placeholder="Choose a nickname" aria-label="Multiplayer nickname"><button class="small-btn" id="save-nickname">Save</button></div><p id="nickname-status" role="status"></p></section>
-  <section><h3>Cloud sync</h3><p id="cloud-status" role="status">Progress stays on this device until you connect an account.</p><button class="small-btn" id="cloud-signin">Sign in with Google</button><button class="small-btn" id="cloud-signout" hidden>Sign out</button><button class="small-btn" id="cloud-sync-now" hidden>Sync now</button><div id="cloud-conflict" hidden><p id="cloud-conflict-note"></p><button class="small-btn" id="cloud-use-local">Keep this device's progress</button><button class="small-btn" id="cloud-use-remote">Use cloud progress</button></div></section>
+  <section><p id="cloud-status" role="status">Sign in to save your progress automatically.</p><button class="small-btn" id="cloud-signin">Sign in with Google</button><button class="small-btn" id="cloud-signout" hidden>Sign out</button></section>
 </dialog>
 <script>
 /* Additional English explanations: Wordset (https://github.com/wordset/wordset-dictionary), CC BY-SA 4.0; WordNet 3.0. Selected and adapted for this trainer.
@@ -3302,7 +3334,7 @@ function renderMenu(){
  const r=state.run, resume=Boolean(r&&!r.ended);
  show("resume-row",resume);
  if(resume)text("resume-text",sessionName(r)+" session · "+completedCount(r)+" / "+(r.unlimited?"∞":r.length)+" completed");
- updateStorageWarning();
+ updateStorageWarning();if(cloud.pendingPull&&cloud.user&&!cloud.busy)queueCloudSync();
 }
 function reviewPool(levels){
  return practicePool(levels).filter(item=>{const r=card(item.id);return r.status==="learning"||r.status==="known"&&r.mistakes>0&&r.streak<3});
@@ -3530,9 +3562,9 @@ function makeWordCard(item,onChange){
   const row=document.createElement("div");row.className="noun-row";
   const h=document.createElement("h2");h.lang="de";h.textContent=item.article+" "+item.word;row.appendChild(h);
   const audio=document.createElement("button");audio.className="audio-icon";audio.innerHTML=ICON;audio.setAttribute("aria-label","Play "+item.article+" "+item.word);audio.disabled=!selectedVoice();audio.addEventListener("click",()=>speakText(item.article+" "+item.word));row.appendChild(audio);el.appendChild(row);
-  const levelLabel=document.createElement("p");levelLabel.className="level-label";levelLabel.textContent=item.level;el.appendChild(levelLabel);
   const gloss=document.createElement("p");gloss.className="gloss";gloss.textContent=item.meaning;el.appendChild(gloss);
   const plural=document.createElement("p");plural.className="plural-note";plural.textContent=item.plural&&item.plural!=="—"&&item.plural!=="-"?"Plural: die "+item.plural:"Plural: not listed";el.appendChild(plural);
+  const levelLabel=document.createElement("p");levelLabel.className="level-label";levelLabel.textContent=item.level;el.appendChild(levelLabel);
   const buttons=document.createElement("div");buttons.className="status-icons";buttons.setAttribute("role","group");buttons.setAttribute("aria-label","Learning status for "+item.word);
   const controls=[];
   for(const st of STATUSES){
@@ -3592,7 +3624,6 @@ function goMenu(){if(screen==="coop"){if(!confirmRoomExit())return;coopLeave(tru
 function toggleLevel(l){state.levels=state.levels.includes(l)?state.levels.filter(x=>x!==l):LEVELS.filter(x=>x===l||state.levels.includes(x));save();renderMenu()}
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){$("fullscreen").title="Use browser full screen"}}
 $("word-audio").innerHTML=ICON;$("example-audio").innerHTML=ICON;$("translation-toggle").innerHTML=TRANSLATE;$("settings").innerHTML=GEAR;$("fullscreen").innerHTML=EXPAND;$("account-icon").innerHTML=svg('<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>');
-for(const [id,path] of Object.entries({quiz:'<path d="m8 12 3 3 5-6"/><rect x="4" y="3" width="16" height="18" rx="3"/>',learn:'<path d="M12 5v15M3 5c4-2 6-1 9 2 3-3 5-4 9-2v15c-4-2-6-1-9 1-3-2-5-3-9-1z"/>',review:'<path d="M3 10a9 9 0 1 1 2 7M3 4v6h6"/>',tips:'<path d="M9 18h6m-5 3h4M8 15a6 6 0 1 1 8 0l-1 2H9z"/>',coop:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 21v-3a6 6 0 0 1 12 0v3M15 15a5 5 0 0 1 7 4v2"/>'}))$("icon-"+id).innerHTML=svg(path);
 $("bell-icon").innerHTML=svg('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>');$("friends").innerHTML=svg('<circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/>');
 $("menu-back").innerHTML=svg('<path d="m12 19-7-7 7-7M5 12h14"/>');
 document.querySelectorAll(".pack").forEach(b=>b.addEventListener("click",()=>toggleLevel(b.dataset.level)));
@@ -3710,7 +3741,7 @@ function confirmRoomExit(){return !roomExitNeeded()||confirm("Leave this private
 window.addEventListener("beforeunload",e=>{if(roomExitNeeded()){e.preventDefault();e.returnValue="";return ""}});
 function coopLeave(clearURL){if(coop){coopSend(coop,{type:"leave"});coopDispose(clearURL)}}
 window.addEventListener("pagehide",()=>{if(coop)coopLeave(false)});
-window.addEventListener("pageshow",e=>{if(e.persisted&&!coop&&screen==="coop"){const invite=coopInvite();if(invite)openCoop(invite);else openCoopEntry()}});
+window.addEventListener("pageshow",e=>{publishPresence();if(e.persisted&&!coop&&screen==="coop"){const invite=coopInvite();if(invite)openCoop(invite);else openCoopEntry()}});
 function openCoopEntry(message=""){if(screen==="coop"){if(coop?.phase!=="failed"&&!confirmRoomExit())return;coopDispose();renderMenu()}text("coop-entry-error",message);show("coop-entry-error",!!message);if(!$("coop-entry").open)$("coop-entry").showModal()}
 function coopFail(c,message){if(coop!==c)return;c.phase="failed";clearInterval(c.tick);coopReleasePeer(c);coopChat(c,false);openCoopEntry(message)}
 function coopBoard(c,where){
@@ -3744,7 +3775,7 @@ function coopRematch(c){if(c.phase!=="end")return;c.players=c.players.map(p=>p?c
 function coopShuffle(c){const ids=deck.filter(x=>c.levels.includes(x.level)).map(x=>x.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids}
 function coopStart(c){if(c.phase!=="lobby"||c.self!==0)return;const startAt=Date.now()+3000,msg={type:"start",round:coopToken(),queue:coopShuffle(c),startAt,mode:c.mode,levels:c.levels,players:c.players.map(p=>p?{...coopPlayer(p.name,p.uid,p.level,p),deadline:startAt+COOP_DURATION}:null)};coopSend(c,msg);coopBegin(c,msg)}
 function coopNow(c){return Date.now()+(c.self===0?0:c.offset)}
-function coopBegin(c,msg){if(c.phase!=="lobby"||!Array.isArray(msg.queue)||!msg.queue.length||!msg.queue.every(id=>byId.has(id))||!["crunch","survival"].includes(msg.mode))return;c.phase="race";c.startLevel=currentLevel();c.round=msg.round;c.queue=msg.queue;c.startAt=msg.startAt;c.mode=msg.mode;c.levels=msg.levels;c.players=msg.players;c.reveal=null;c.flashes=[null,null,null,null];c.lastTickSlot=null;c.seen=new Set();c.stopped=false;coopChat(c,false);document.body.removeAttribute("data-gender");for(let i=0;i<4;i++)delete $("coop-race-p"+i).dataset.flash;show("coop-lobby",false);show("coop-end",false);show("coop-race",true);show("account",false);if($("account-dialog").open)$("account-dialog").close();if($("social-dialog").open)$("social-dialog").close();text("coop-race-packs",c.levels.join(" · ")+" · "+(c.mode==="survival"?"Survival":"Time Crunch"));text("coop-feedback","");clearInterval(c.tick);c.tick=setInterval(()=>coopTick(c),100);coopBoard(c,"race");coopTick(c)}
+function coopBegin(c,msg){if(c.phase!=="lobby"||!Array.isArray(msg.queue)||!msg.queue.length||!msg.queue.every(id=>byId.has(id))||!["crunch","survival"].includes(msg.mode))return;c.phase="race";c.startLevel=currentLevel();c.round=msg.round;c.queue=msg.queue;c.startAt=msg.startAt;c.mode=msg.mode;c.levels=msg.levels;c.players=msg.players;c.reveal=null;c.flashes=[null,null,null,null];c.lastTickSlot=null;c.seen=new Set();c.stopped=false;coopChat(c,false);document.body.removeAttribute("data-gender");for(let i=0;i<4;i++)delete $("coop-race-p"+i).dataset.flash;show("coop-lobby",false);show("coop-end",false);show("coop-race",true);show("account",false);if($("account-dialog").open)$("account-dialog").close();if($("notifications-dialog").open)$("notifications-dialog").close();if($("friends-dialog").open)$("friends-dialog").close();text("coop-race-packs",c.levels.join(" · ")+" · "+(c.mode==="survival"?"Survival":"Time Crunch"));text("coop-feedback","");clearInterval(c.tick);c.tick=setInterval(()=>coopTick(c),100);coopBoard(c,"race");coopTick(c)}
 function coopTick(c){
  if(coop!==c||c.phase!=="race")return;
  const now=coopNow(c),p=c.players[c.self],remaining=p.deadline-now,left=Math.max(0,Math.ceil(remaining/1000)),before=now<c.startAt,finished=p.finished||remaining<=0||p.index>=c.queue.length,revealed=!finished&&c.reveal&&now<c.reveal.until,locked=!finished&&now<p.unlockAt;
@@ -3814,7 +3845,7 @@ $("coop-skip").addEventListener("click",()=>coopAnswer(coop,"unknown"));
 $("coop-chat-form").addEventListener("submit",e=>{e.preventDefault();const c=coop,raw=$("coop-chat-input").value.trim();if(!c||!c.joined||!raw)return;if(c.self===0)coopPost(c,0,raw);else coopSend(c,{type:"chat-send",text:raw.slice(0,250)});$("coop-chat-input").value=""});
 $("coop-rematch").addEventListener("click",()=>{const c=coop;if(!c||c.phase!=="end")return;if(c.self===0)coopRematch(c);else coopSend(c,{type:"rematch"})});
 document.addEventListener("keydown",e=>{
- if($("account-dialog").open||$("social-dialog").open||$("coop-entry").open||$("coop-invite-dialog").open)return;
+ if($("account-dialog").open||$("notifications-dialog").open||$("friends-dialog").open||$("coop-entry").open||$("coop-invite-dialog").open)return;
  if(screen==="coop"){if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)){const a={a:"der",s:"die",d:"das",f:"unknown"}[e.key.toLowerCase()];if(a&&coop?.phase==="race"){e.preventDefault();coopAnswer(coop,a)}}return}
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||screen!=="run"||$("settings-dialog").open||$("account-dialog").open||["SELECT","INPUT","TEXTAREA"].includes(e.target.tagName)||e.target.isContentEditable)return;
  const key=e.key.toLowerCase(),r=state.run;if(!r)return;
@@ -3830,12 +3861,12 @@ document.addEventListener("keydown",e=>{
 // Optional Firebase sync. Local v4 data remains authoritative until verified synchronization.
 const FIREBASE_CONFIG={apiKey:"AIzaSyCpVpHNEgsTYgEZWyM6HZrEvXL4sAT_6xM",authDomain:"artikel-39da5.firebaseapp.com",projectId:"artikel-39da5",storageBucket:"artikel-39da5.firebasestorage.app",messagingSenderId:"915691055573",appId:"1:915691055573:web:6f9bc1fde1b4684cdb355c"};
 const CLOUD_META="artikel-cloud-v1", CLOUD_MAX=800000;
-let cloud={user:null,api:null,auth:null,db:null,busy:false,timer:null,conflict:null,ready:false,loading:false,message:"Progress stays on this device until you connect an account."};
+let cloud={user:null,api:null,auth:null,db:null,busy:false,timer:null,pendingPull:false,restorePending:false,ready:false,loading:false,message:"Progress stays on this device until you connect an account."};
 const NICK_PREFIX="Artikel nickname: ";
 function accountNick(user=cloud.user){const value=user?.displayName;return typeof value==="string"&&value.startsWith(NICK_PREFIX)?coopName(value.slice(NICK_PREFIX.length),""):""}
 function guestNick(){try{return coopName(localStorage.getItem("artikel-coop-nick"),"")}catch(e){return ""}}
 const NOTICE_KEY="artikel-notifications-v1";
-let noticeEvents=[],noticeScope="",social={uid:"",friends:[],invites:[],stop:[],error:"",names:new Map(),requests:new Map()};
+let noticeEvents=[],noticeScope="",social={uid:"",friends:[],invites:[],stop:[],error:"",names:new Map(),requests:new Map(),presence:new Map(),presenceStops:new Map(),presenceNodes:new Map(),heartbeatAt:null,presenceTimer:null};
 function loadNotices(){const scope=cloud.user?.uid||"guest";if(scope===noticeScope)return;noticeScope=scope;try{noticeEvents=JSON.parse(localStorage.getItem(NOTICE_KEY+"-"+scope))||[]}catch(e){noticeEvents=[]}if(!Array.isArray(noticeEvents))noticeEvents=[]}
 function saveNotices(){try{localStorage.setItem(NOTICE_KEY+"-"+noticeScope,JSON.stringify(noticeEvents.slice(0,60)))}catch(e){}}
 function notice(message){loadNotices();noticeEvents.unshift({message,at:Date.now(),read:false});noticeEvents=noticeEvents.slice(0,60);saveNotices();renderSocial()}
@@ -3850,33 +3881,50 @@ function friendName(uid){return social.names.get(uid)||"Player "+uid.slice(0,6)}
 function socialError(message){social.error=message;renderSocial()}
 async function socialName(uid){if(!validFriendId(uid)||social.names.has(uid))return;const scope=social.uid;try{const snap=await cloud.api.getDoc(socialRef("socialProfiles",uid));if(scope!==social.uid)return;if(snap.exists())social.names.set(uid,coopName(snap.data().nickname,"Player"));renderSocial()}catch(e){}}
 async function publishSocialProfile(){if(!cloud.user||!accountNick()||!cloud.api?.setDoc)return;await cloud.api.setDoc(socialRef("socialProfiles",cloud.user.uid),{nickname:accountNick()})}
-function stopSocial(){for(const f of social.stop)try{f()}catch(e){}social={uid:"",friends:[],invites:[],stop:[],error:"",names:new Map(),requests:new Map()}}
+const PRESENCE_INTERVAL=60000,PRESENCE_TIMEOUT=150000;
+function isFriendOnline(uid){const at=social.presence.get(uid);return Number.isFinite(at)&&Date.now()-at<PRESENCE_TIMEOUT&&at<=Date.now()+10000}
+function refreshPresenceDots(){for(const [uid,nodes] of social.presenceNodes)for(const el of nodes){const online=isFriendOnline(uid);el.dataset.online=String(online);el.setAttribute("title",online?"Online":"Offline");el.setAttribute("aria-label",el.textContent+(online?", online":", offline"))}}
+function friendRow(uid,label,...buttons){const row=socialRow(label,...buttons),el=row.children[0];el.className="friend-presence";if(!social.presenceNodes.has(uid))social.presenceNodes.set(uid,[]);social.presenceNodes.get(uid).push(el);return row}
+function watchFriendPresence(){const scope=social,self=scope.uid;if(!self||!cloud.api?.onSnapshot)return;const accepted=new Set(scope.friends.filter(f=>f.state==="accepted").map(f=>f.members.find(x=>x!==self)).filter(validFriendId));for(const [uid,stop] of scope.presenceStops)if(!accepted.has(uid)){try{stop()}catch(e){}scope.presenceStops.delete(uid);scope.presence.delete(uid)}
+ for(const uid of accepted)if(!scope.presenceStops.has(uid)){scope.presenceStops.set(uid,()=>{});try{const stop=cloud.api.onSnapshot(socialRef("socialPresence",uid),snap=>{if(social!==scope||!scope.presenceStops.has(uid))return;const at=snap.exists?.()?snap.data()?.at?.toMillis?.():null;scope.presence.set(uid,at);refreshPresenceDots()},()=>{if(social===scope){scope.presence.delete(uid);refreshPresenceDots()}});scope.presenceStops.set(uid,stop)}catch(e){scope.presenceStops.delete(uid)}}
+}
+async function publishPresence(){const scope=social,self=scope.uid;if(!self||cloud.user?.uid!==self||!cloud.api?.setDoc||!cloud.api?.serverTimestamp||window.navigator?.onLine===false)return;if(scope.heartbeatAt!==null&&Date.now()-scope.heartbeatAt<PRESENCE_INTERVAL)return;scope.heartbeatAt=Date.now();try{await cloud.api.setDoc(socialRef("socialPresence",self),{at:cloud.api.serverTimestamp()})}catch(e){/* Presence is advisory; never interrupt progress or friendship features. */}}
+function startPresence(){const scope=social;publishPresence();scope.presenceTimer=setInterval(()=>{if(social===scope){publishPresence();refreshPresenceDots()}},15000)}
+function stopSocial(){clearInterval(social.presenceTimer);for(const stop of social.presenceStops.values())try{stop()}catch(e){}for(const f of social.stop)try{f()}catch(e){}social={uid:"",friends:[],invites:[],stop:[],error:"",names:new Map(),requests:new Map(),presence:new Map(),presenceStops:new Map(),presenceNodes:new Map(),heartbeatAt:null,presenceTimer:null}}
+window.addEventListener("focus",()=>{publishPresence();refreshPresenceDots()});
+window.addEventListener("online",()=>{publishPresence();refreshPresenceDots()});
 async function initSocial(){stopSocial();loadNotices();const uid=cloud.user?.uid;if(!uid||!cloud.api?.onSnapshot){renderSocial();return}social.uid=uid;
  try{await publishSocialProfile();if(social.uid!==uid)return;const api=cloud.api;
- social.stop.push(api.onSnapshot(api.query(api.collection(cloud.db,"friendships"),api.where("members","array-contains",uid)),snapshot=>{if(social.uid!==uid)return;social.friends=snapshot.docs.map(d=>({id:d.id,...d.data()}));for(const uid of social.requests.keys())if(social.friends.some(f=>f.members.includes(uid)))social.requests.delete(uid);for(const f of social.friends)socialName(f.members.find(x=>x!==uid));renderSocial()},()=>socialError("Friends are unavailable. Try again after reconnecting.")));
+ social.stop.push(api.onSnapshot(api.query(api.collection(cloud.db,"friendships"),api.where("members","array-contains",uid)),snapshot=>{if(social.uid!==uid)return;social.friends=snapshot.docs.map(d=>({id:d.id,...d.data()}));for(const uid of social.requests.keys())if(social.friends.some(f=>f.members.includes(uid)))social.requests.delete(uid);for(const f of social.friends)socialName(f.members.find(x=>x!==uid));watchFriendPresence();renderSocial()},()=>socialError("Friends are unavailable. Try again after reconnecting.")));
  social.stop.push(api.onSnapshot(api.collection(cloud.db,"socialInbox",uid,"invites"),snapshot=>{if(social.uid!==uid)return;social.invites=snapshot.docs.map(d=>({id:d.id,...d.data()})).filter(d=>Date.now()-(d.at?.toMillis?.()||Date.now())<86400000);for(const i of social.invites)socialName(i.from);renderSocial()},()=>socialError("Invites are unavailable. Try again after reconnecting.")));
  }catch(e){socialError("Social features are unavailable. Your vocabulary is unaffected.")}
- renderSocial()
+ if(social.uid===uid)startPresence();renderSocial()
 }
 async function addFriend(uid){if(!cloud.user||!accountNick()){socialError("Sign in and choose a nickname first.");return false}uid=String(uid||"").trim();const self=cloud.user.uid,scope=social;if(!validFriendId(uid)||uid===self){socialError("Enter another player's friend ID.");return false}if(social.friends.some(f=>f.members.includes(uid))||["sending","pending"].includes(social.requests.get(uid))){socialError("You already have a connection or request with this player.");return false}social.requests.set(uid,"sending");renderSocial();try{const snap=await cloud.api.getDoc(socialRef("socialProfiles",uid));if(!snap.exists())throw new Error("No player found with that friend ID.");if(scope!==social||cloud.user?.uid!==self)return false;await cloud.api.setDoc(socialRef("friendships",friendKey(self,uid)),{members:[self,uid].sort(),from:self,state:"pending"});if(scope===social){if(!social.friends.some(f=>f.members.includes(uid)))social.requests.set(uid,"pending");else social.requests.delete(uid);socialError("Friend request sent.")}return true}catch(e){if(scope===social){social.requests.set(uid,"error");socialError("Could not send request. Check the ID or connection.")}return false}}
 async function acceptFriend(f){try{await cloud.api.updateDoc(socialRef("friendships",f.id),{state:"accepted"});socialError("Friend added.");}catch(e){socialError("Could not accept request.")}}
 async function removeFriend(f){try{await cloud.api.deleteDoc(socialRef("friendships",f.id));for(const uid of f.members||[])social.requests.delete(uid);socialError("Connection removed.")}catch(e){socialError("Could not remove connection.")}}
 async function inviteFriend(uid){const c=coop,self=cloud.user?.uid;if(!c||!c.open||c.phase!=="lobby"||!self||!social.friends.some(f=>f.state==="accepted"&&f.members.includes(uid))){text("coop-invite-status","Join a lobby and choose an accepted friend.");return false}c.invited??=new Map();if(["sending","sent"].includes(c.invited.get(uid)))return false;c.invited.set(uid,"sending");renderSocial();try{await cloud.api.setDoc(socialRef("socialInbox",uid,"invites",self),{from:self,room:c.id,friendship:friendKey(uid,self),at:cloud.api.serverTimestamp()});c.invited.set(uid,"sent");if(coop===c){text("coop-invite-status","Invitation sent.");renderSocial()}return true}catch(e){c.invited.delete(uid);if(coop===c){text("coop-invite-status","Could not send invitation. Try again.");renderSocial()}return false}}
-async function dismissInvite(i,join){if(join&&coop?.id!==i.room&&!confirmRoomExit())return;try{const uid=cloud.user.uid,older=social.invites.filter(x=>inviteTime(x)<=inviteTime(i));await Promise.all(older.map(x=>cloud.api.deleteDoc(socialRef("socialInbox",uid,"invites",x.id))));if(join){$("social-dialog").close();if(coop?.id===i.room)return;openCoop([null,i.room],true)}}catch(e){socialError("Could not dismiss invitation.")}}
+async function dismissInvite(i,join){if(join&&coop?.id!==i.room&&!confirmRoomExit())return;try{const uid=cloud.user.uid,older=social.invites.filter(x=>inviteTime(x)<=inviteTime(i));await Promise.all(older.map(x=>cloud.api.deleteDoc(socialRef("socialInbox",uid,"invites",x.id))));if(join){$("notifications-dialog").close();if(coop?.id===i.room)return;openCoop([null,i.room],true)}}catch(e){socialError("Could not dismiss invitation.")}}
 function inviteTime(i){return i.at?.toMillis?.()||0}
 function latestInvite(){return [...social.invites].sort((a,b)=>inviteTime(b)-inviteTime(a))[0]||null}
-function renderSocial(){loadNotices();const self=cloud.user?.uid||"",incoming=social.friends.filter(f=>f.state==="pending"&&f.from!==self),count=noticeEvents.filter(n=>!n.read).length+incoming.length+(latestInvite()?1:0);show("notice-count",count>0);text("notice-count",count>99?"99+":count);text("social-status",social.error);text("friend-id",self||"Sign in to add friends.");const list=$("friend-list"),lobby=$("coop-friend-list"),news=$("notification-list");list.replaceChildren();lobby.replaceChildren();news.replaceChildren();
- for(const f of social.friends){const other=f.members.find(x=>x!==self),name=friendName(other);if(f.state==="accepted"){const invite=()=>inviteFriend(other);list.appendChild(socialRow(name,socialButton("Remove",()=>removeFriend(f))));if(coop?.open&&coop.phase==="lobby"){const sent=coop.invited?.get(other),b=socialButton(sent==="sent"?"Invited":sent==="sending"?"Inviting…":"Invite",invite);b.disabled=!!sent;lobby.appendChild(socialRow(name,b))}}else if(f.from===self)list.appendChild(socialRow(name+" · Pending",socialButton("Cancel",()=>removeFriend(f))));else{const row=()=>socialRow(name+" sent a friend request",socialButton("Accept",()=>acceptFriend(f)),socialButton("Decline",()=>removeFriend(f)));list.appendChild(row());news.appendChild(row())}}
+function renderSocial(){loadNotices();const self=cloud.user?.uid||"",incoming=social.friends.filter(f=>f.state==="pending"&&f.from!==self),count=noticeEvents.filter(n=>!n.read).length+incoming.length+(latestInvite()?1:0);show("notice-count",count>0);text("notice-count",count>99?"99+":count);text("social-status",social.error);text("notification-status",social.error);show("friends-list-heading",social.friends.some(f=>f.state==="accepted"));social.presenceNodes.clear();text("friend-id",self||"Sign in to add friends.");const list=$("friend-list"),lobby=$("coop-friend-list"),news=$("notification-list");list.replaceChildren();lobby.replaceChildren();news.replaceChildren();
+ for(const f of social.friends){const other=f.members.find(x=>x!==self),name=friendName(other);if(f.state==="accepted"){const invite=()=>inviteFriend(other);list.appendChild(friendRow(other,name,socialButton("Remove",()=>removeFriend(f))));if(coop?.open&&coop.phase==="lobby"){const sent=coop.invited?.get(other),b=socialButton(sent==="sent"?"Invited":sent==="sending"?"Inviting…":"Invite",invite);b.disabled=!!sent;lobby.appendChild(friendRow(other,name,b))}}else if(f.from===self)list.appendChild(socialRow(name+" · Pending",socialButton("Cancel",()=>removeFriend(f))));else{const row=()=>socialRow(name+" sent a friend request",socialButton("Accept",()=>acceptFriend(f)),socialButton("Decline",()=>removeFriend(f)));list.appendChild(row());news.appendChild(row())}}
 
  for(const i of [latestInvite()].filter(Boolean))news.appendChild(socialRow(friendName(i.from)+" invited you to "+i.room,socialButton("Join",()=>dismissInvite(i,true)),socialButton("Dismiss",()=>dismissInvite(i,false))));
  for(const n of noticeEvents)news.appendChild(socialRow(n.message+" · "+new Date(n.at).toLocaleDateString()));
  if(!list.children.length)list.appendChild(socialRow(self?"No friends yet. Share your friend ID or add a player in a lobby.":"Sign in to use friends and invitations."));
  if(!lobby.children.length)lobby.appendChild(socialRow(self?"No friends yet. Add a player to invite them next time.":"Sign in to invite friends."));
- if(!news.children.length)news.appendChild(socialRow("No recent events."));
+ if(!news.children.length)news.appendChild(socialRow("No notifications yet"));refreshPresenceDots();
  if(coop&&["lobby","race","end"].includes(coop.phase))coopBoard(coop,coop.phase);
 }
-function openSocial(tab){if(coop?.phase==="race"&&tab==="news")return;show("social-news-tab",coop?.phase!=="race");renderSocial();show("social-friends-section",tab==="friends");show("social-news-section",tab==="news");$("social-friends-tab").setAttribute("aria-pressed",tab==="friends");$("social-news-tab").setAttribute("aria-pressed",tab==="news");if(tab==="news"){noticeEvents.forEach(n=>n.read=true);saveNotices();renderSocial()}if(!$("social-dialog").open)$("social-dialog").showModal()}
-$("notifications").addEventListener("click",()=>openSocial("news"));$("friends").addEventListener("click",()=>openSocial("friends"));$("coop-invite-friend").addEventListener("click",()=>{if(coop?.phase!=="lobby")return;text("coop-invite-status","");renderSocial();$("coop-invite-dialog").showModal()});$("coop-invite-close").addEventListener("click",()=>$("coop-invite-dialog").close());$("social-friends-tab").addEventListener("click",()=>openSocial("friends"));$("social-news-tab").addEventListener("click",()=>openSocial("news"));$("close-social").addEventListener("click",()=>$("social-dialog").close());
+function openSocial(tab){if(coop?.phase==="race"&&tab==="news")return;const id=tab==="news"?"notifications-dialog":"friends-dialog",other=tab==="news"?"friends-dialog":"notifications-dialog";if($(other).open)$(other).close();if(tab==="news"){noticeEvents.forEach(n=>n.read=true);saveNotices()}renderSocial();if(!$(id).open)$(id).showModal()}
+$("notifications").addEventListener("click",()=>openSocial("news"));$("friends").addEventListener("click",()=>openSocial("friends"));$("coop-invite-friend").addEventListener("click",()=>{if(coop?.phase!=="lobby")return;text("coop-invite-status","");renderSocial();$("coop-invite-dialog").showModal()});$("coop-invite-close").addEventListener("click",()=>$("coop-invite-dialog").close());$("close-friends").addEventListener("click",()=>$("friends-dialog").close());$("close-notifications").addEventListener("click",()=>$("notifications-dialog").close());
+for(const id of ["coop-entry","coop-invite-dialog","notifications-dialog","friends-dialog","settings-dialog","account-dialog"]){
+ const dialog=$(id);let outsideStart=false;
+ function outside(e){if(e.target!==dialog)return false;const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom}
+ dialog.addEventListener("pointerdown",e=>{outsideStart=outside(e)});
+ dialog.addEventListener("click",e=>{if(outsideStart&&outside(e)&&dialog.open)dialog.close();outsideStart=false});
+}
 $("add-friend-form").addEventListener("submit",e=>{e.preventDefault();addFriend($("friend-input").value)});
 $("copy-friend-id").addEventListener("click",async()=>{if(!cloud.user)return;try{await window.navigator.clipboard.writeText(cloud.user.uid);socialError("Friend ID copied.")}catch(e){socialError("Copy the displayed friend ID.")}});
 
@@ -3907,20 +3955,11 @@ async function saveNickname(){
 }
 $("account").addEventListener("click",openAccount);$("close-account").addEventListener("click",()=>$("account-dialog").close());$("save-nickname").addEventListener("click",saveNickname);
 function cloudUI(message){
- refreshBackupUI();refreshAccount();
- if(message)cloud.message=message;
+ refreshBackupUI();refreshAccount();if(message)cloud.message=message;
  text("cloud-status",cloud.message);
  show("cloud-signin",!cloud.user);show("cloud-signout",!!cloud.user);
- show("cloud-sync-now",!!cloud.user);show("cloud-conflict",!!cloud.conflict);
  $("cloud-signin").disabled=cloud.loading||cloud.signingIn===true||window.location.protocol!=="https:";
- $("cloud-signout").disabled=cloud.busy;$("cloud-sync-now").disabled=cloud.busy;
- $("cloud-use-local").disabled=cloud.busy;$("cloud-use-remote").disabled=cloud.busy;
- if(cloud.conflict){
-  const c=cloud.conflict;
-  text("cloud-conflict-note",c.remote?"This browser and your cloud account have different progress. Choose which copy to continue with. The other copy will be backed up.":"No cloud progress exists for this account. Confirm that you want to upload this browser's saved progress.");
-  show("cloud-use-remote",!!c.remote);
-  text("cloud-use-local",c.remote?"Keep this device's progress":"Upload this device's progress");
- }
+ $("cloud-signout").disabled=cloud.busy;
 }
 function cloudMeta(){try{return JSON.parse(localStorage.getItem(CLOUD_META))}catch(e){return null}}
 function writeCloudMeta(uid,revision,payload){
@@ -3938,16 +3977,17 @@ function decodeCloud(remote){
  if(!valid(value)||value.deckVersion!==2)throw new Error("Cloud progress is incompatible. No changes were made.");
  return value;
 }
-function syncDecision(local,remote,meta,uid,hasProgress){
- if(!remote)return meta?.uid===uid&&meta.revision>0?"conflict":"first";
+function syncDecision(local,remote,meta,uid){
+ if(meta?.uid&&meta.uid!==uid)return remote?"pull":"account-mismatch";
+ if(!remote)return "push";
  if(remote.payload===local)return "same";
- if(meta?.uid===uid&&meta.revision===remote.revision&&meta.payload===remote.payload)return "push";
- if(meta?.uid===uid&&meta.revision<remote.revision&&meta.payload===local)return "pull";
- if(!hasProgress&&!meta)return "pull";
- return "conflict";
+ // A fresh device restores the account's data; an established device can push its own edits.
+ if(meta?.uid!==uid||meta.payload===local)return "pull";
+ if(meta.revision===remote.revision&&meta.payload===remote.payload)return "push";
+ return "archive-push"; // Both devices changed: keep local edits, archive the other copy.
 }
 function queueCloudSync(){
- if(!cloud.user||cloud.conflict)return;
+ if(!cloud.user)return;
  clearTimeout(cloud.timer);cloud.timer=setTimeout(()=>syncCloud(),2500);
 }
 function cloudRef(uid){return cloud.api.doc(cloud.db,"progress",uid)}
@@ -3965,7 +4005,7 @@ async function cloudWrite(uid,expected,payload,archive=false){
  await api.runTransaction(cloud.db,async tx=>{
   checkAccount(uid);
   const snap=await tx.get(ref),data=snap.exists()?snap.data():null;
-  if((data?.revision||0)!==(expected?.revision||0)||(data?.payload||null)!==(expected?.payload||null))throw new Error("Cloud progress changed on another device. Sync again to review both copies.");
+  if((data?.revision||0)!==(expected?.revision||0)||(data?.payload||null)!==(expected?.payload||null))throw new Error("Cloud progress changed on another device. Try again.");
   if(archive&&data)tx.set(api.doc(cloud.db,"progress",uid,"history",String(data.revision)),data);
   tx.set(ref,{payload,revision:(data?.revision||0)+1,updatedAt:api.serverTimestamp()});
  });
@@ -3984,35 +4024,25 @@ function cloudPull(uid,remote,local){
  writeCloudMeta(uid,remote.revision,remote.payload);
  renderMenu();refreshVoiceUI();
 }
-async function syncCloud(choice=null){
+async function syncCloud(){
  if(!cloud.user||!cloud.api||cloud.busy)return;
- const uid=cloud.user.uid;clearTimeout(cloud.timer);cloud.busy=true;cloudUI("Checking cloud progress…");
+ const uid=cloud.user.uid;clearTimeout(cloud.timer);cloud.busy=true;
  try{
   const local=localPayload(),snap=await cloud.api.getDocFromServer(cloudRef(uid));checkAccount(uid);
   const remote=snap.exists()?snap.data():null;
   if(remote)decodeCloud(remote);
-  const meta=cloudMeta(),hasProgress=Object.keys(state.cards).length>0||!!state.run||!!state.legacy;
-  let decision=syncDecision(local,remote,meta,uid,hasProgress);
-  if(choice){
-   if(!cloud.conflict||cloud.conflict.remote?.revision!==remote?.revision||cloud.conflict.remote?.payload!==remote?.payload||cloud.conflict.local!==local)throw new Error("A copy changed since you reviewed it. Sync again before choosing.");
-   decision=choice==="local"?"force-push":"pull";
-  }
-  if(decision==="first"||decision==="conflict"){
-   cloud.conflict={remote,local};cloud.ready=false;
-   cloudUI(remote?"Sync paused: both copies are safe.":"Signed in. Choose whether to upload this device's progress.");
-   return;
-  }
+  const meta=cloudMeta(),decision=cloud.restorePending&&(!meta?.uid||meta.uid===uid)?"archive-push":syncDecision(local,remote,meta,uid);
+  if(decision==="account-mismatch"){cloudUI("This browser has progress from a different account. Local data is safe.");return}
   if(decision==="pull"){
-   if(screen!=="menu"){cloud.conflict={remote,local};cloud.ready=false;cloudUI("Cloud progress is available. Return to the menu before restoring.");return}
+   if(screen!=="menu"){cloud.pendingPull=true;cloud.ready=false;cloudUI("Cloud progress will update automatically when you return to the menu.");return}
    cloudPull(uid,remote,local);
-  }else if(decision==="push"||decision==="force-push"){
-   if(decision==="force-push"&&remote)cloudBackup(remote.payload,"before-cloud-replacement");
+  }else if(decision==="push"||decision==="archive-push"){
    const localCards=JSON.parse(local).cards,removesCards=remote&&Object.keys(decodeCloud(remote).cards).some(id=>!localCards[id]);
-   await cloudWrite(uid,remote,local,decision==="force-push"||removesCards);
+   if(remote&&(decision==="archive-push"||removesCards))cloudBackup(remote.payload,"before-cloud-replacement");
+   await cloudWrite(uid,remote,local,decision==="archive-push"||removesCards);
   }else writeCloudMeta(uid,remote.revision,remote.payload);
-  cloud.conflict=null;cloud.ready=true;
-  cloudUI("Synced to "+(cloud.user.email||"your Google account")+".");
- }catch(e){cloud.ready=false;cloud.conflict=null;cloudUI((e?.message||"Sync failed.")+" Your local progress remains on this device.")}
+  cloud.pendingPull=false;cloud.restorePending=false;cloud.ready=true;cloudUI("Progress saved automatically.");
+ }catch(e){cloud.ready=false;cloudUI("Could not sync right now. Progress is saved on this device.")}
  finally{cloud.busy=false;cloudUI();if(cloud.ready&&cloud.user?.uid===uid){try{if(cloudMeta()?.payload!==localPayload())queueCloudSync()}catch(e){}}}
 }
 async function initCloud(){
@@ -4024,8 +4054,8 @@ async function initCloud(){
   const [app,auth,db]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
   const instance=app.initializeApp(FIREBASE_CONFIG);cloud.api={...auth,...db};cloud.auth=auth.getAuth(instance);cloud.db=db.getFirestore(instance);
   auth.onAuthStateChanged(cloud.auth,user=>{
-   clearTimeout(cloud.timer);cloud.user=user;cloud.conflict=null;cloud.ready=false;
-   if(user){cloudUI("Signed in. Checking progress…");if(cloud.signingIn&&!accountNick())openAccount();else if($("account-dialog").open)$("account-nickname").value=accountNick();syncCloud()}
+   clearTimeout(cloud.timer);cloud.user=user;cloud.pendingPull=false;cloud.restorePending=false;cloud.ready=false;
+   if(user){cloudUI("Signed in. Progress saves automatically.");if(cloud.signingIn&&!accountNick())openAccount();else if($("account-dialog").open)$("account-nickname").value=accountNick();syncCloud()}
    else cloudUI("Not signed in. Your progress stays on this device.");
    initSocial();
    if(coop?.phase==="lobby")coopProfile()
@@ -4044,15 +4074,13 @@ $("restore-file").addEventListener("change",async e=>{
  try{
   if(file.size>CLOUD_MAX)throw new Error("Backup exceeds the supported size.");
   const raw=await file.text(),value=normalizeStored(JSON.parse(raw));if(!valid(value))throw new Error("This is not a valid Artikel progress backup.");
-  if(!confirm("Restore this backup on this device? The current saved copy will be backed up first. Cloud sync will pause."))return;
+  if(!confirm("Restore this backup? The current saved copy will be backed up first."))return;
   if(cloud.busy)throw new Error("Wait for the current cloud sync to finish.");
   const current=localStorage.getItem(KEY);if(current!==storedRaw)throw new Error("Progress changed in another tab. Reload before restoring.");
   if(current)cloudBackup(current,"before-restore");
-  clearTimeout(cloud.timer);cloud.ready=false;cloud.conflict=null;
-  // A restored backup is an intentional local copy, not a synced baseline.
-  if(cloudMeta())localStorage.removeItem(CLOUD_META);
+  clearTimeout(cloud.timer);cloud.ready=false;cloud.pendingPull=false;cloud.restorePending=!!cloud.user;
   const next=JSON.stringify(value);localStorage.setItem(KEY,next);storedRaw=next;state=value;storageOK=true;storageBlocked=false;storageIssue="";
-  cloudUI(cloud.user?"Backup restored locally. Select Sync now to review cloud progress.":"Backup restored locally.");
+  cloudUI("Backup restored.");if(cloud.user)queueCloudSync();
   renderMenu();refreshVoiceUI();refreshBackupUI();
  }catch(err){alert(err.message||"Backup could not be restored.")}
 });
@@ -4068,9 +4096,7 @@ $("cloud-signout").addEventListener("click",async()=>{
  if(!cloud.api||cloud.busy)return;clearTimeout(cloud.timer);
  try{await cloud.api.signOut(cloud.auth)}catch(e){cloudUI("Could not sign out. Try again.")}
 });
-$("cloud-sync-now").addEventListener("click",()=>syncCloud());
-$("cloud-use-local").addEventListener("click",()=>{if(confirm("Sync this browser's saved progress to the signed-in account? An existing cloud copy will be backed up first."))syncCloud("local")});
-$("cloud-use-remote").addEventListener("click",()=>{if(confirm("Restore cloud progress to this browser? The current local copy will be backed up first."))syncCloud("remote")});
+
 window.addEventListener("online",()=>{if(cloud.user)syncCloud()});
 window.addEventListener("focus",()=>{if(cloud.user&&!cloud.busy)syncCloud()});
 
