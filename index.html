@@ -230,6 +230,19 @@ body[data-screen="coop"]:has(#coop[data-phase="end"]) .app{height:auto;min-heigh
 .run-review h2.review-heading{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin:0}
 .run-review .review-note{margin:0;color:var(--dim);font-size:13px}
 @media(max-width:700px){.coop[data-phase="end"]{grid-template-rows:auto auto auto;align-content:start;gap:16px}.coop[data-phase="end"] .coop-chat{height:160px}.coop[data-phase="end"] .run-review{margin-top:0}}
+/* Five routes on the menu; allow short viewports to scroll rather than clip. */
+.menu .mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.menu .mode-card{padding:clamp(8px,1.8dvh,18px)}
+.menu .mode-card b{font-size:clamp(18px,2.7vw,29px)}
+.menu .mode-card span{line-height:1.35}
+.tip-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tip-card{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tip-card strong{font-size:22px;letter-spacing:-.03em}.tip-card small{font-size:13px;color:var(--dim);line-height:1.45}
+.tip-card .tip-count{margin-top:auto;font-size:12px;color:var(--dim)}
+.tip-card[data-article=die] strong{color:#fa8495}.tip-card[data-article=der] strong{color:#72adff}.tip-card[data-article=das] strong{color:#71e1ad}
+#storage-alert{padding:9px 12px;border:1px solid #e6b66e;border-radius:8px;color:#ffd69c;background:#32291d;flex:none}
+@media(max-width:700px){.menu .mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu .mode-card b{font-size:clamp(16px,4.2vw,22px)}}
+@media(max-height:760px),(max-width:700px){html:has(body[data-screen="menu"]){height:auto;overflow:auto}body[data-screen="menu"]{height:auto;min-height:100dvh;overflow:visible}body[data-screen="menu"] .app{height:auto;min-height:100dvh}.menu{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -243,6 +256,7 @@ body[data-screen="coop"]:has(#coop[data-phase="end"]) .app{height:auto;min-heigh
     <button class="small-btn icon-only" id="settings" aria-label="Settings" title="Settings"></button>
   </div>
 </header>
+<p class="storage-warning" id="storage-alert" role="alert" hidden></p>
 <section class="screen menu" id="menu">
   <div><h1 class="menu-title">Dein Deutsch.</h1><p class="intro">Pick a pack and make the articles stick.</p></div>
   <div><span class="section-label">Vocabulary packs</span><div class="pack-row" id="pack-row">
@@ -260,6 +274,8 @@ body[data-screen="coop"]:has(#coop[data-phase="end"]) .app{height:auto;min-heigh
   <div class="mode-grid">
     <button class="mode-card primary" id="start-quiz"><b>Quiz mode</b><span>Choose der, die or das and build your streak.</span></button>
     <button class="mode-card" id="start-learn"><b>Learning mode</b><span>See the article in color and label how well you know it.</span></button>
+    <button class="mode-card" id="start-review"><b>Review</b><span id="review-count">Practice words you have not mastered.</span></button>
+    <button class="mode-card" id="start-tips"><b>Tips</b><span>Practice one gender pattern at a time.</span></button>
     <button class="mode-card" id="start-coop"><b>Multiplayer</b><span>Race a friend in a private room.</span></button>
   </div>
   <div class="menu-bottom"><label class="length" for="run-length">Words per session <select id="run-length"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>100</option></select></label><button class="small-btn" id="open-library">Vocabulary library</button></div>
@@ -329,6 +345,10 @@ body[data-screen="coop"]:has(#coop[data-phase="end"]) .app{height:auto;min-heigh
   <div class="results-actions"><button class="action-primary" id="again">Play again</button><button class="small-btn" id="results-library">Vocabulary library</button></div>
   <section class="run-review"><h2 class="review-heading">Words from this session</h2><div class="word-grid" id="solo-review-grid"></div></section>
 </section>
+<section class="screen library tips" id="tips" hidden>
+  <div><h1>Gender tips.</h1><p class="intro">Pick a pattern to practise matching nouns from your selected packs.</p></div>
+  <p class="lib-meta" id="tips-levels"></p><div class="word-grid tip-grid" id="tip-grid"></div>
+</section>
 <section class="screen library" id="library" hidden>
   <div><h1>Wortschatz.</h1><p class="intro">Browse and manage your vocabulary.</p></div>
   <div class="lib-toolbar"><div class="lib-tabs" id="lib-tabs"><button class="lib-tab" data-level="A1" aria-pressed="true">A1</button><button class="lib-tab" data-level="A2" aria-pressed="false">A2</button><button class="lib-tab" data-level="B1" aria-pressed="false">B1</button><button class="lib-tab" data-level="B2" aria-pressed="false">B2</button></div>
@@ -345,8 +365,9 @@ body[data-screen="coop"]:has(#coop[data-phase="end"]) .app{height:auto;min-heigh
 <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
   <div class="dialog-header"><h2 id="settings-title">Settings</h2><button class="small-btn" id="close-settings">Done</button></div>
   <section><h3>Sound</h3><label><input id="sound-effects" type="checkbox" checked> Answer and session sounds</label><label><input id="autoplay" type="checkbox" checked> Automatically pronounce answers and learning cards</label><label for="voice-select">Offline German voice</label><select id="voice-select"></select><p id="voice-hint"></p></section>
-  <section><h3>How practice works</h3><p>New nouns have not been classified. Three correct answers in a row mark a noun Known. Words with three mistakes receive extra practice while marked Learning. Four consecutive correct answers end the extra practice and start a fresh streak toward Known. Missed nouns can return during a quiz without increasing its word counter. You can also change statuses manually in the library.</p><p>Your progress is saved in this browser. <a href="vocabulary-credits.txt" target="_blank" rel="noopener">Vocabulary sources and licenses</a>.</p><p id="legacy" hidden></p></section>
-  <section><button class="danger" id="restart">Reset all progress</button></section>
+  <section><h3>How practice works</h3><p>New nouns have not been classified. Three correct answers in a row mark a noun Known. Words with three mistakes receive extra practice while marked Learning. Four consecutive correct answers end the extra practice and start a fresh streak toward Known. Missed nouns can return during a quiz without increasing its word counter. You can also change statuses manually in the library.</p><p>Your progress is saved in this browser and optionally synced to your Google account. <a href="vocabulary-credits.txt" target="_blank" rel="noopener">Vocabulary sources and licenses</a>.</p><p id="legacy" hidden></p></section>
+  <section><h3>Cloud sync</h3><p id="cloud-status" role="status">Progress stays on this device until you connect an account.</p><button class="small-btn" id="cloud-signin">Sign in with Google</button><button class="small-btn" id="cloud-signout" hidden>Sign out</button><button class="small-btn" id="cloud-sync-now" hidden>Sync now</button><div id="cloud-conflict" hidden><p id="cloud-conflict-note"></p><button class="small-btn" id="cloud-use-local">Keep this device's progress</button><button class="small-btn" id="cloud-use-remote">Use cloud progress</button></div></section>
+  <section><h3>Progress</h3><button class="small-btn" id="export-progress">Download progress backup</button><button class="small-btn" id="export-previous" hidden>Download previous saved copy</button><button class="small-btn" id="export-cloud-backup" hidden>Download previous cloud copy</button><button class="small-btn" id="restore-progress">Restore from backup</button><input id="restore-file" type="file" accept=".json,application/json" hidden><button class="danger" id="restart">Reset all progress</button></section>
 </dialog>
 <script>
 /* Additional English explanations: Wordset (https://github.com/wordset/wordset-dictionary), CC BY-SA 4.0; WordNet 3.0. Selected and adapted for this trainer.
@@ -2648,7 +2669,8 @@ const EXPAND=svg('<path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/>'), SHRINK=svg(
 const TRANSLATE=svg('<path d="M3 5h12m-6-2v2m4 0c-.5 5-4 8.5-9 10m2-8c1 3.5 3.5 5.5 7 7m2 6 3.5-9 3.5 9m-6-3h5"/>');
 const initial=()=>({version:4,deckVersion:2,levels:[...LEVELS],runLength:20,cards:{},run:null,autoAudio:true,sounds:true,voiceURI:"",legacy:null});
 const blank=()=>({status:"new",struggling:false,streak:0,mistakes:0,due:0,attempts:0,correct:0});
-let state=initial(),screen="menu",lib={levels:[...LEVELS],query:"",status:"all",page:0},storageOK=true;
+let state=initial(),screen="menu",lib={levels:[...LEVELS],query:"",status:"all",page:0},storageOK=true,storedRaw=null,storageBlocked=false,storageIssue="";
+const RELEASE_BACKUP_KEY="artikel-local-v4-backup-before-review-tips";
 function validRecord(r){return r&&STATUSES.includes(r.status)&&typeof r.struggling==="boolean"&&(!r.struggling||r.status==="learning")&&Number.isInteger(r.streak)&&r.streak>=0&&Number.isInteger(r.mistakes)&&r.mistakes>=0&&Number.isFinite(r.due)&&Number.isInteger(r.attempts)&&r.attempts>=0&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=r.attempts}
 function validRun(r){
  return r===null||r&&["quiz","learn"].includes(r.mode)&&Number.isInteger(r.length)&&r.length>0&&r.length<=100&&Array.isArray(r.levels)&&r.levels.length&&r.levels.every(l=>LEVELS.includes(l))&&Array.isArray(r.seen)&&r.seen.every(id=>byId.has(id))&&Array.isArray(r.entries)&&r.entries.every(e=>e&&byId.has(e.id))&&(r.currentId===null||byId.has(r.currentId))&&(r.answer===null||[...ARTICLES,"unknown"].includes(r.answer))&&Number.isInteger(r.streak)&&r.streak>=0&&typeof r.ended==="boolean";
@@ -2666,9 +2688,15 @@ function normalizeStored(s){
  return s;
 }
 try{
- const saved=normalizeStored(JSON.parse(localStorage.getItem(KEY)));
- if(valid(saved))state=saved;
- else{
+ storedRaw=localStorage.getItem(KEY);
+ const saved=normalizeStored(JSON.parse(storedRaw));
+ if(valid(saved)){
+  state=saved;
+  // A local, one-time snapshot of the exact production data before this release.
+  try{if(storedRaw!==null&&!localStorage.getItem(RELEASE_BACKUP_KEY))localStorage.setItem(RELEASE_BACKUP_KEY,storedRaw)}catch(e){}
+ }else if(storedRaw!==null){
+  storageBlocked=true;storageOK=false;storageIssue="Saved progress could not be read. It has not been overwritten. Download a backup in Settings before resetting.";
+ }else{
   const v3=JSON.parse(localStorage.getItem("artikel-local-v3"));
   const v2=JSON.parse(localStorage.getItem("artikel-local-v2"));
   const old=v3?.version===3?v3:v2?.version===2?v2:null;
@@ -2691,10 +2719,28 @@ try{
    if(v1&&Number.isInteger(v1.index)&&Number.isInteger(v1.correct)){const total=v1.done?deck.length:v1.index+(ARTICLES.includes(v1.selected)?1:0);if(total>0&&v1.correct<=total)state.legacy={total,correct:v1.correct}}
   }
  }
-}catch(e){storageOK=false}
+}catch(e){storageBlocked=true;storageOK=false;storageIssue="Saved progress could not be read. It has not been overwritten."}
 function show(id,on){$(id).hidden=!on}
 function text(id,value){$(id).textContent=value}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}show("storage-warning",!storageOK)}
+function updateStorageWarning(){
+ const message=storageIssue||"Browser storage unavailable. Changes may not persist.";
+ text("storage-warning",message);text("storage-alert",message);show("storage-warning",!storageOK&&screen==="menu");show("storage-alert",!storageOK&&screen!=="menu");
+}
+function save(){
+ if(storageBlocked){updateStorageWarning();return}
+ try{
+  const current=localStorage.getItem(KEY);
+  if(current!==storedRaw){storageBlocked=true;storageOK=false;storageIssue="Progress changed in another tab. This tab will not overwrite it. Reload to continue with the latest saved progress.";updateStorageWarning();return}
+  const next=JSON.stringify(state);if(next!==current)localStorage.setItem(KEY,next);storedRaw=next;storageOK=true;storageIssue="";if(next!==current)queueCloudSync();
+ }catch(e){storageOK=false;storageIssue="Browser storage unavailable. Changes may not persist."}
+ updateStorageWarning();
+}
+function exportProgress(raw=null){
+ try{
+  raw=typeof raw==="string"?raw:localStorage.getItem(KEY)||storedRaw||JSON.stringify(state);
+  const url=URL.createObjectURL(new Blob([raw],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="artikel-progress-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(e){storageIssue="Could not download the progress backup.";storageOK=false;updateStorageWarning()}
+}
 function card(id){return state.cards[id]||blank()}
 function status(id){return state.cards[id]?.status||"new"}
 function pool(levels=state.levels,active=false){return deck.filter(item=>levels.includes(item.level)&&(!active||status(item.id)!=="ignore"))}
@@ -2708,8 +2754,8 @@ function setStatus(id,value){
 function counters(){const p=pool(),c={new:0,known:0,learning:0,ignore:0};p.forEach(x=>c[status(x.id)]++);return{...c,total:p.length}}
 function setScreen(name){
  screen=name;document.body.dataset.screen=name;document.body.removeAttribute("data-gender");document.body.classList.remove("revealed","learning-mode");
- for(const s of ["menu","run","results","library","coop"])show(s,s===name);
- show("home",name==="menu");show("menu-back",name!=="menu");show("end-run",name==="run");show("settings",name!=="coop");
+ for(const s of ["menu","run","results","library","tips","coop"])show(s,s===name);
+ show("home",name==="menu");show("menu-back",name!=="menu");show("end-run",name==="run");show("settings",name!=="coop");updateStorageWarning();
 }
 function renderMenu(){
  setScreen("menu");
@@ -2722,11 +2768,23 @@ function renderMenu(){
  $("run-length").value=String(state.runLength);
  const available=pool(state.levels,true).length;
  $("start-quiz").disabled=!available;$("start-learn").disabled=!available;
+ const review=reviewPool(state.levels);$("start-review").disabled=!review.length;text("review-count",review.length?review.length+" words to strengthen":"No words need review yet");
+ $("start-tips").disabled=!available;
  show("menu-message",!available);if(!available)text("menu-message",state.levels.length?"All nouns in these packs are ignored. Change a status in the library to practise.":"Select at least one vocabulary pack.");
  const r=state.run, resume=Boolean(r&&!r.ended);
  show("resume-row",resume);
- if(resume)text("resume-text",(r.mode==="quiz"?"Quiz":"Learning")+" session · "+completedCount(r)+" / "+r.length+" completed");
- show("storage-warning",!storageOK);
+ if(resume)text("resume-text",sessionName(r)+" session · "+completedCount(r)+" / "+r.length+" completed");
+ updateStorageWarning();
+}
+function reviewPool(levels){
+ return pool(levels,true).filter(item=>{const r=card(item.id);return r.status==="learning"||r.status==="known"&&r.mistakes>0&&r.streak<3});
+}
+function sessionName(r){return r.focus==="review"?"Review":r.focus==="tip"?"Tips":r.mode==="quiz"?"Quiz":"Learning"}
+function sessionPool(r){
+ const active=pool(r.levels,true);
+ if(r.focus==="review"&&Array.isArray(r.targetIds)){const ids=new Set(r.targetIds);return active.filter(x=>ids.has(x.id))}
+ if(r.focus==="tip"){const rule=TIP_RULES.find(t=>t.id===r.tipId);return rule?active.filter(rule.matches):[]}
+ return active;
 }
 function weight(item,now){
  const r=card(item.id),base=r.struggling?4:{learning:1.5,new:1.5,known:.22,ignore:0}[r.status];
@@ -2739,7 +2797,7 @@ function chooseWeighted(items){
 }
 function completedCount(r){return r.mode==="quiz"?new Set(r.entries.map(e=>e.id)).size:r.entries.length}
 function chooseNext(r){
- const active=pool(r.levels,true);if(!active.length)return null;
+ const active=sessionPool(r);if(!active.length)return null;
  const completed=new Set(r.entries.map(e=>e.id));if(!active.some(x=>!completed.has(x.id)))return null;
  const last=r.seen[r.seen.length-1],withoutLast=active.filter(x=>x.id!==last),p=withoutLast.length?withoutLast:active;
  if(r.mode==="quiz"){
@@ -2749,7 +2807,13 @@ function chooseNext(r){
  }
  const unseen=p.filter(x=>!completed.has(x.id));
  // One unique question per count; deliberate spaced retries do not consume a slot.
- if(unseen.length)return chooseWeighted(unseen);
+ if(unseen.length){
+  if(r.focus==="review"){
+   const urgent=unseen.filter(x=>card(x.id).struggling),learning=unseen.filter(x=>status(x.id)==="learning");
+   if(urgent.length)return chooseWeighted(urgent);if(learning.length)return chooseWeighted(learning);
+  }
+  return chooseWeighted(unseen);
+ }
  const other=active.filter(x=>!completed.has(x.id));return other.length?chooseWeighted(other):null;
 }
 function drawNext(){
@@ -2759,39 +2823,65 @@ function drawNext(){
  if(!item){finishRun();return}
  r.currentId=item.id;r.answer=null;r.marked=false;r.seen.push(item.id);save();renderRun();if(r.mode==="learn"&&state.autoAudio)speakCurrent("word");
 }
-function start(mode,repeat=false){
- if(!pool(state.levels,true).length){renderMenu();return}
+function start(mode,repeat=false,focus=null,tipId=null){
+ const rule=focus==="tip"?TIP_RULES.find(t=>t.id===tipId):null;
+ const candidates=focus==="review"?reviewPool(state.levels):focus==="tip"?(rule?pool(state.levels,true).filter(rule.matches):[]):pool(state.levels,true);
+ if(!candidates.length){if(focus==="tip")renderTips();else renderMenu();return}
  if(state.run&&!state.run.ended&&!repeat&&!confirm("Start a new session? The current session summary will be replaced, but word progress is saved."))return;
- cancelSpeech();state.run={mode,length:Math.min(state.runLength,pool(state.levels,true).length),levels:[...state.levels],entries:[],seen:[],currentId:null,answer:null,streak:0,ended:false};drawNext();
+ cancelSpeech();state.run={mode,length:Math.min(state.runLength,candidates.length),levels:[...state.levels],entries:[],seen:[],currentId:null,answer:null,streak:0,ended:false};
+ if(focus==="review"){state.run.focus=focus;state.run.targetIds=candidates.map(x=>x.id);state.run.startedLearningIds=candidates.filter(x=>status(x.id)==="learning").map(x=>x.id)}
+ if(focus==="tip"){state.run.focus=focus;state.run.tipId=tipId}
+ drawNext();
 }
 function sizeWord(item,revealed,learn){
  const length=Array.from(item.word).length+(revealed?4:0),max=learn?11:revealed?9:13;
  const size=Math.min(max,Math.max(3,165/Math.max(8,length)));$("word").style.setProperty(revealed?"--answer-size":"--word-size",size+"vw");
 }
+const COMPOUND_HEADS={Arbeitsmarkt:"Markt",Arbeitnehmer:"Nehmer",Arbeitgeber:"Geber",Grundgesetz:"Gesetz",Weltmeister:"Meister",Wahlkampf:"Kampf",Arbeitszeit:"Zeit",Arbeitskraft:"Kraft",Wellenlänge:"Länge",Wechselkurs:"Kurs",Blutdruck:"Druck",Datenbank:"Bank",Haustür:"Tür",Stadtteil:"Teil",Lehrbuch:"Buch",Friedhof:"Hof",Magnetfeld:"Feld",Schlagzeile:"Zeile",Nervensystem:"System",Gesetzentwurf:"Entwurf",Marktwirtschaft:"Wirtschaft",Nervenzelle:"Zelle",Klimawandel:"Wandel",Mindestlohn:"Lohn",Nationalpark:"Park",Parkplatz:"Platz",Menschenrecht:"Recht",Tagebuch:"Buch",Marktanteil:"Anteil",Abendessen:"Essen",Großstadt:"Stadt",Mitgliedstaat:"Staat",Fachhochschule:"Hochschule",Tageszeitung:"Zeitung",Entwicklungsland:"Land",Studiengang:"Gang",Altstadt:"Stadt",Jahreszeit:"Zeit",Fluggesellschaft:"Gesellschaft",Grundeinkommen:"Einkommen",Arbeitsplatz:"Platz",Flugzeug:"Zeug",Geburtstag:"Tag",Bahnhof:"Hof",Kindergarten:"Garten",Autobahn:"Bahn",Großmutter:"Mutter",Großvater:"Vater",Vorname:"Name",Kühlschrank:"Schrank",Ehefrau:"Frau",Ehemann:"Mann",Wintersemester:"Semester",Hauptstadt:"Stadt",Krankenhaus:"Haus",Wohnzimmer:"Zimmer",Schlafzimmer:"Zimmer",Rathaus:"Haus",Baustelle:"Stelle",Supermarkt:"Markt",Webseite:"Seite",Spaziergang:"Gang",Stockwerk:"Werk",Weltkrieg:"Krieg",Hintergrund:"Grund",Zeitpunkt:"Punkt",Augenblick:"Blick",Wochenende:"Ende",Nachmittag:"Mittag",Bürgermeister:"Meister",Fahrzeug:"Zeug",Freizeit:"Zeit",Fahrrad:"Rad",Motorrad:"Rad",Schreibtisch:"Tisch",Werkzeug:"Zeug",Sauerstoff:"Stoff",Grundstück:"Stück",Mahlzeit:"Zeit",Flughafen:"Hafen",Fußball:"Ball",Zeitschrift:"Schrift",Fortschritt:"Schritt",Oberfläche:"Fläche",Standort:"Ort",Gleichgewicht:"Gewicht",Zusammenarbeit:"Arbeit"};
+const wordIs=names=>item=>names.includes(item.word);
+const suffixRule=(suffix,article,description)=>({id:"suffix-"+suffix,title:"-"+suffix,article,description,matches:item=>item.word.toLocaleLowerCase("de").endsWith(suffix)});
+const TIP_RULES=[
+ suffixRule("ung","die","Nouns formed with -ung are generally feminine (die)."),
+ suffixRule("heit","die","Nouns formed with -heit are generally feminine (die)."),
+ suffixRule("keit","die","Nouns formed with -keit are generally feminine (die)."),
+ suffixRule("schaft","die","Nouns formed with -schaft are generally feminine (die)."),
+ suffixRule("ion","die","Nouns formed with -ion are generally feminine (die)."),
+ suffixRule("tät","die","Nouns formed with -tät are generally feminine (die)."),
+ suffixRule("um","das","Many Latin-derived nouns ending in -um are neuter (das)."),
+ suffixRule("ment","das","Many loanwords with the suffix -ment are neuter (das)."),
+ suffixRule("nis","das","Many nouns ending in -nis are neuter, but some (e.g. die Kenntnis) are feminine."),
+ suffixRule("ismus","der","Nouns formed with -ismus are masculine (der)."),
+ suffixRule("ling","der","Nouns formed with the suffix -ling are masculine (der)."),
+ {id:"diminutives",title:"-chen / -lein",article:"das",description:"Diminutives ending in -chen or -lein are always neuter (das); not every word with these letters is a diminutive.",matches:item=>/(chen|lein)$/i.test(item.word)},
+ {id:"infinitives",title:"Nominalized verbs",article:"das",description:"When an infinitive is used as a noun, it is neuter (das).",matches:wordIs(["Trinken","Fernsehen","Unternehmen","Verfahren","Rennen","Vorhaben","Versprechen","Vergnügen","Vermögen"])},
+ {id:"weekdays",title:"Days of the week",article:"der",description:"Names of the days of the week are masculine (der).",matches:wordIs(["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"])},
+ {id:"months",title:"Months",article:"der",description:"Names of the months are masculine (der).",matches:wordIs(["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"])},
+ {id:"seasons",title:"Seasons",article:"der",description:"Names of the four seasons are masculine (der).",matches:wordIs(["Frühling","Sommer","Herbst","Winter"])},
+ {id:"people-er",title:"People ending in -er",article:"der",description:"Many masculine nouns for people doing a job or activity end in -er.",matches:wordIs(["Lehrer","Fahrer","Verkäufer","Schüler","Mitarbeiter","Sprecher","Spieler","Künstler","Trainer","Rentner","Besucher","Zuschauer","Wissenschaftler","Schauspieler","Schriftsteller","Käufer","Täter","Bewohner","Arbeiter","Musiker","Kellner","Reporter","Sieger","Richter"])},
+ {id:"compounds",title:"Compound nouns",article:null,description:"Compound nouns take the gender of their final noun.",matches:item=>Object.hasOwn(COMPOUND_HEADS,item.word)}
+];
+function tipExplanation(rule,item){
+ if(!rule)return "";
+ if(rule.id==="compounds")return `Compound nouns take the gender of their final noun: ${item.article} ${COMPOUND_HEADS[item.word]}.`;
+ if(rule.article!==item.article)return `${rule.description} This word is an exception to the spelling pattern: ${item.article} ${item.word}.`;
+ return rule.description;
+}
 function genderTip(item){
- const w=item.word,a=item.article;
- if(a==="die"){
-  const suffix=["ung","heit","keit","schaft","ion","tät"].find(x=>w.endsWith(x));
-  if(suffix)return `Nouns formed with -${suffix} are generally feminine (die).`;
- }
- if(a==="das"){
-  if(["Mädchen","Märchen","Teilchen","Fräulein"].includes(w))return "Diminutives ending in -chen or -lein are always neuter (das).";
-  if(["Trinken","Fernsehen","Unternehmen","Verfahren","Rennen","Vorhaben","Versprechen","Vergnügen","Vermögen"].includes(w))return "When an infinitive is used as a noun, it is neuter (das).";
-  if(["Studium","Praktikum","Museum","Zentrum","Publikum","Datum"].includes(w))return "Many Latin-derived nouns ending in -um are neuter (das).";
-  if(["Instrument","Medikament","Element","Experiment"].includes(w))return "Many loanwords with the suffix -ment are neuter (das).";
-  if(w.endsWith("nis"))return "Many nouns ending in -nis are neuter, but some (e.g. die Kenntnis) are feminine.";
- }
- if(a==="der"){
-  if(["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"].includes(w))return "Names of the days of the week are masculine (der).";
-  if(["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"].includes(w))return "Names of the months are masculine (der).";
-  if(["Frühling","Sommer","Herbst","Winter"].includes(w))return "Names of the four seasons are masculine (der).";
-  if(w.endsWith("ismus"))return "Nouns formed with -ismus are masculine (der).";
-  if(w==="Flüchtling")return "Nouns formed with the suffix -ling are masculine (der).";
-  if(["Lehrer","Fahrer","Verkäufer","Schüler","Mitarbeiter","Sprecher","Spieler","Künstler","Trainer","Rentner","Besucher","Zuschauer","Wissenschaftler","Schauspieler","Schriftsteller","Käufer","Täter","Bewohner","Arbeiter","Musiker","Kellner","Reporter","Sieger","Richter"].includes(w))return "Many masculine nouns for people doing a job or activity end in -er.";
- }
- const heads={Arbeitsmarkt:"Markt",Arbeitnehmer:"Nehmer",Arbeitgeber:"Geber",Grundgesetz:"Gesetz",Weltmeister:"Meister",Wahlkampf:"Kampf",Arbeitszeit:"Zeit",Arbeitskraft:"Kraft",Wellenlänge:"Länge",Wechselkurs:"Kurs",Blutdruck:"Druck",Datenbank:"Bank",Haustür:"Tür",Stadtteil:"Teil",Lehrbuch:"Buch",Friedhof:"Hof",Magnetfeld:"Feld",Schlagzeile:"Zeile",Nervensystem:"System",Gesetzentwurf:"Entwurf",Marktwirtschaft:"Wirtschaft",Nervenzelle:"Zelle",Klimawandel:"Wandel",Mindestlohn:"Lohn",Nationalpark:"Park",Parkplatz:"Platz",Menschenrecht:"Recht",Tagebuch:"Buch",Marktanteil:"Anteil",Abendessen:"Essen",Großstadt:"Stadt",Mitgliedstaat:"Staat",Fachhochschule:"Hochschule",Tageszeitung:"Zeitung",Entwicklungsland:"Land",Studiengang:"Gang",Altstadt:"Stadt",Jahreszeit:"Zeit",Fluggesellschaft:"Gesellschaft",Grundeinkommen:"Einkommen",Arbeitsplatz:"Platz",Flugzeug:"Zeug",Geburtstag:"Tag",Bahnhof:"Hof",Kindergarten:"Garten",Autobahn:"Bahn",Großmutter:"Mutter",Großvater:"Vater",Vorname:"Name",Kühlschrank:"Schrank",Ehefrau:"Frau",Ehemann:"Mann",Wintersemester:"Semester",Hauptstadt:"Stadt",Krankenhaus:"Haus",Wohnzimmer:"Zimmer",Schlafzimmer:"Zimmer",Rathaus:"Haus",Baustelle:"Stelle",Supermarkt:"Markt",Webseite:"Seite",Spaziergang:"Gang",Stockwerk:"Werk",Weltkrieg:"Krieg",Hintergrund:"Grund",Zeitpunkt:"Punkt",Augenblick:"Blick",Wochenende:"Ende",Nachmittag:"Mittag",Bürgermeister:"Meister",Fahrzeug:"Zeug",Freizeit:"Zeit",Fahrrad:"Rad",Motorrad:"Rad",Schreibtisch:"Tisch",Werkzeug:"Zeug",Sauerstoff:"Stoff",Grundstück:"Stück",Mahlzeit:"Zeit",Flughafen:"Hafen",Fußball:"Ball",Zeitschrift:"Schrift",Fortschritt:"Schritt",Oberfläche:"Fläche",Standort:"Ort",Gleichgewicht:"Gewicht",Zusammenarbeit:"Arbeit"};
- const head=heads[w];if(head)return `Compound nouns take the gender of their final noun: ${a} ${head}.`;
+ const rule=TIP_RULES.find(t=>t.article===item.article&&t.matches(item));
+ if(rule)return tipExplanation(rule,item);
+ if(Object.hasOwn(COMPOUND_HEADS,item.word))return tipExplanation(TIP_RULES.find(t=>t.id==="compounds"),item);
  return "";
+}
+function renderTips(){
+ cancelSpeech();setScreen("tips");text("tips-levels","Selected packs: "+(state.levels.join(", ")||"None"));
+ const active=pool(state.levels,true),grid=$("tip-grid");grid.replaceChildren();
+ for(const rule of TIP_RULES){
+  const nouns=active.filter(rule.matches),button=document.createElement("button");button.type="button";button.className="tip-card";button.dataset.article=rule.article||"";button.disabled=!nouns.length;
+  const title=document.createElement("strong");title.textContent=rule.title;
+  const detail=document.createElement("small");detail.textContent=rule.description;
+  const count=document.createElement("span");count.className="tip-count";count.textContent=nouns.length+" matching "+(nouns.length===1?"word":"words");
+  button.appendChild(title);button.appendChild(detail);button.appendChild(count);button.addEventListener("click",()=>start("quiz",false,"tip",rule.id));grid.appendChild(button);
+ }
 }
 function renderRun(){
  const r=state.run,item=byId.get(r?.currentId);
@@ -2802,7 +2892,7 @@ function renderRun(){
  document.body.classList.toggle("revealed",answered);document.body.classList.toggle("learning-mode",learn);
  if(revealed)document.body.dataset.gender=item.article;
  const answeredThisWord=r.entries.some(e=>e.id===item.id),isRetry=!learn&&r.seen.filter(id=>id===item.id).length>1;
- text("session-position",Math.min(completedCount(r)+(answered||answeredThisWord?0:1),r.length)+" / "+r.length);text("card-level",r.levels.join(", ")+" · "+(learn?"Learning mode":"Quiz mode"+(isRetry?" · Retry":"")));
+ text("session-position",Math.min(completedCount(r)+(answered||answeredThisWord?0:1),r.length)+" / "+r.length);text("card-level",r.levels.join(", ")+" · "+(r.focus==="tip"?"Tips: "+(TIP_RULES.find(t=>t.id===r.tipId)?.title||"Pattern"):sessionName(r)+" mode")+(isRetry?" · Retry":""));
  show("streak",!learn);text("streak-number",r.streak);$("streak").classList.toggle("active",r.streak>0);
  show("prompt",!answered);
  text("prompt",learn?"How well do you know this word?":"Choose the article");
@@ -2816,7 +2906,7 @@ function renderRun(){
   text("next-label",completedCount(r)>=r.length?"See results":"Next word");
  }
  if(revealed){
-  text("meaning","Definition: "+item.meaning);text("explanation",item.explanation);const tip=genderTip(item);if(tip){text("gender-tip","Tip: "+tip);show("gender-tip",true)}text("plural",item.plural&&item.plural!=="—"&&item.plural!=="-"?"Plural: die "+item.plural:"Plural: not listed");
+  text("meaning","Definition: "+item.meaning);text("explanation",item.explanation);const tip=r.focus==="tip"?tipExplanation(TIP_RULES.find(t=>t.id===r.tipId),item):genderTip(item);if(tip){text("gender-tip","Tip: "+tip);show("gender-tip",true)}text("plural",item.plural&&item.plural!=="—"&&item.plural!=="-"?"Plural: die "+item.plural:"Plural: not listed");
   text("example-de","Example: "+item.example);text("example-en",item.translation);show("example-en",false);$("translation-toggle").setAttribute("aria-expanded","false");$("translation-toggle").setAttribute("aria-label","Show English translation");$("translation-toggle").title="Show English translation";
  }
  if(learn)updateLearningSelection(r,item);else $("next").classList.toggle("ready",false);
@@ -2875,7 +2965,8 @@ function finishRun(){
 function renderResults(){
  const r=state.run;if(!r){renderMenu();return}setScreen("results");
  const ids=[...new Set(r.seen)],correct=r.entries.filter(e=>e.result==="correct").length;
- text("results-sub",r.mode==="quiz"?completedCount(r)+" words answered · "+correct+" correct answers"+(r.entries.length>completedCount(r)?" · "+(r.entries.length-completedCount(r))+" retries":""):r.entries.length+" words reviewed · "+ids.length+" unique words");
+ const promoted=r.focus==="review"?(r.startedLearningIds||[]).filter(id=>r.entries.some(e=>e.id===id)&&status(id)==="known").length:0;
+ text("results-sub",r.mode==="quiz"?completedCount(r)+" words answered · "+correct+" correct answers"+(r.entries.length>completedCount(r)?" · "+(r.entries.length-completedCount(r))+" retries":"")+(r.focus==="review"?" · "+promoted+" moved to Known":""):r.entries.length+" words reviewed · "+ids.length+" unique words");
  for(const a of ARTICLES){
   const nouns=ids.map(id=>byId.get(id)).filter(x=>x&&x.article===a);text("count-"+a,nouns.length+" words");const list=$("words-"+a);list.replaceChildren();
   if(!nouns.length){const li=document.createElement("li");li.textContent="No words this session.";list.appendChild(li)}
@@ -2966,7 +3057,7 @@ function endSound(){
   source.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);source.start(now);source.stop(now+duration);
  }catch(e){}
 }
-function openSettings(){$("sound-effects").checked=state.sounds;$("autoplay").checked=state.autoAudio;refreshVoiceUI();show("legacy",Boolean(state.legacy));if(state.legacy)text("legacy","Previous version: "+state.legacy.correct+" / "+state.legacy.total+" correct.");$("settings-dialog").showModal()}
+function openSettings(){refreshBackupUI();$("sound-effects").checked=state.sounds;$("autoplay").checked=state.autoAudio;refreshVoiceUI();show("legacy",Boolean(state.legacy));if(state.legacy)text("legacy","Previous version: "+state.legacy.correct+" / "+state.legacy.total+" correct.");$("settings-dialog").showModal()}
 function goMenu(){if(screen==="coop")coopLeave(true);cancelSpeech();renderMenu()}
 function toggleLevel(l){state.levels=state.levels.includes(l)?state.levels.filter(x=>x!==l):LEVELS.filter(x=>x===l||state.levels.includes(x));save();renderMenu()}
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.documentElement.webkitRequestFullscreen?.()}catch(e){$("fullscreen").title="Use browser full screen"}}
@@ -2978,8 +3069,8 @@ document.querySelectorAll(".lib-tab").forEach(b=>b.addEventListener("click",()=>
 document.querySelectorAll(".counter").forEach(b=>b.addEventListener("click",()=>openLibrary(b.dataset.status)));
 $("menu-back").addEventListener("click",goMenu);
 $("open-library").addEventListener("click",()=>openLibrary());$("results-library").addEventListener("click",()=>openLibrary());
-$("start-quiz").addEventListener("click",()=>start("quiz"));$("start-learn").addEventListener("click",()=>start("learn"));
-$("resume-row").addEventListener("click",()=>{renderRun();if(screen==="run"&&state.run?.mode==="learn"&&state.autoAudio)speakCurrent("word")});$("again").addEventListener("click",()=>start(state.run?.mode||"quiz",true));$("end-run").addEventListener("click",finishRun);
+$("start-quiz").addEventListener("click",()=>start("quiz"));$("start-learn").addEventListener("click",()=>start("learn"));$("start-review").addEventListener("click",()=>start("quiz",false,"review"));$("start-tips").addEventListener("click",renderTips);$("export-progress").addEventListener("click",exportProgress);
+$("resume-row").addEventListener("click",()=>{renderRun();if(screen==="run"&&state.run?.mode==="learn"&&state.autoAudio)speakCurrent("word")});$("again").addEventListener("click",()=>start(state.run?.mode||"quiz",true,state.run?.focus||null,state.run?.tipId||null));$("end-run").addEventListener("click",finishRun);
 $("run-length").addEventListener("change",e=>{state.runLength=Number(e.target.value);save()});
 $("unknown").addEventListener("click",()=>answer("unknown"));$("next").addEventListener("click",next);
 $("word-audio").addEventListener("click",()=>speakCurrent("word"));$("example-audio").addEventListener("click",()=>speakCurrent("example"));
@@ -2991,7 +3082,7 @@ $("settings").addEventListener("click",openSettings);$("close-settings").addEven
 $("autoplay").addEventListener("change",e=>{state.autoAudio=e.target.checked;if(!state.autoAudio)cancelSpeech();save()});
 $("sound-effects").addEventListener("change",e=>{state.sounds=e.target.checked;save()});
 $("voice-select").addEventListener("change",e=>{cancelSpeech();state.voiceURI=e.target.value;save();refreshVoiceUI();if(screen==="library")renderLibrary()});
-$("restart").addEventListener("click",()=>{if(!confirm("Reset all word states and session progress? This cannot be undone."))return;cancelSpeech();const prefs={levels:state.levels,runLength:state.runLength,autoAudio:state.autoAudio,sounds:state.sounds,voiceURI:state.voiceURI};state={...initial(),...prefs};try{localStorage.removeItem("artikel-local-v1");localStorage.removeItem("artikel-local-v2");localStorage.removeItem("artikel-local-v3")}catch(e){}save();$("settings-dialog").close();renderMenu()});
+$("restart").addEventListener("click",()=>{if(!confirm("Reset all word states and session progress? This cannot be undone."))return;try{const raw=localStorage.getItem(KEY);if(raw)cloudBackup(raw,"before-restore")}catch(e){alert("Could not save a backup. Reset was cancelled.");return}cancelSpeech();const prefs={levels:state.levels,runLength:state.runLength,autoAudio:state.autoAudio,sounds:state.sounds,voiceURI:state.voiceURI};state={...initial(),...prefs};try{storedRaw=localStorage.getItem(KEY);storageBlocked=false;storageIssue="";localStorage.removeItem("artikel-local-v1");localStorage.removeItem("artikel-local-v2");localStorage.removeItem("artikel-local-v3")}catch(e){}save();$("settings-dialog").close();renderMenu()});
 $("fullscreen").addEventListener("click",fullscreen);
 document.addEventListener("fullscreenchange",()=>{const active=Boolean(document.fullscreenElement),label=active?"Exit full screen":"Full screen";$("fullscreen").innerHTML=active?SHRINK:EXPAND;$("fullscreen").setAttribute("aria-label",label);$("fullscreen").title=label});
 if(synth?.addEventListener)synth.addEventListener("voiceschanged",()=>{refreshVoiceUI();if(screen==="library")renderLibrary()});
@@ -3375,7 +3466,175 @@ document.addEventListener("keydown",e=>{
  else if(key===" "||key==="enter"){e.preventDefault();next()}
  if(key==="p"){e.preventDefault();speakCurrent("word")}else if(key==="e"&&(r.mode==="learn"||r.answer!==null)){e.preventDefault();speakCurrent("example")}
 });
-save();renderMenu();refreshVoiceUI();
+
+// Optional Firebase sync. Local v4 data remains authoritative until verified synchronization.
+const FIREBASE_CONFIG={apiKey:"AIzaSyCpVpHNEgsTYgEZWyM6HZrEvXL4sAT_6xM",authDomain:"artikel-39da5.firebaseapp.com",projectId:"artikel-39da5",storageBucket:"artikel-39da5.firebasestorage.app",messagingSenderId:"915691055573",appId:"1:915691055573:web:6f9bc1fde1b4684cdb355c"};
+const CLOUD_META="artikel-cloud-v1", CLOUD_MAX=800000;
+let cloud={user:null,api:null,auth:null,db:null,busy:false,timer:null,conflict:null,ready:false,loading:false,message:"Progress stays on this device until you connect an account."};
+function cloudUI(message){
+ refreshBackupUI();
+ if(message)cloud.message=message;
+ text("cloud-status",cloud.message);
+ show("cloud-signin",!cloud.user);show("cloud-signout",!!cloud.user);
+ show("cloud-sync-now",!!cloud.user);show("cloud-conflict",!!cloud.conflict);
+ $("cloud-signin").disabled=cloud.loading||window.location.protocol!=="https:";
+ $("cloud-signout").disabled=cloud.busy;$("cloud-sync-now").disabled=cloud.busy;
+ $("cloud-use-local").disabled=cloud.busy;$("cloud-use-remote").disabled=cloud.busy;
+ if(cloud.conflict){
+  const c=cloud.conflict;
+  text("cloud-conflict-note",c.remote?"This browser and your cloud account have different progress. Choose which copy to continue with. The other copy will be backed up.":"No cloud progress exists for this account. Confirm that you want to upload this browser's saved progress.");
+  show("cloud-use-remote",!!c.remote);
+  text("cloud-use-local",c.remote?"Keep this device's progress":"Upload this device's progress");
+ }
+}
+function cloudMeta(){try{return JSON.parse(localStorage.getItem(CLOUD_META))}catch(e){return null}}
+function writeCloudMeta(uid,revision,payload){
+ localStorage.setItem(CLOUD_META,JSON.stringify({uid,revision,payload}));
+}
+function localPayload(){
+ if(storageBlocked||!storageOK||localStorage.getItem(KEY)!==storedRaw)throw new Error("Local storage changed or is unavailable. Reload before syncing.");
+ const payload=JSON.stringify(state);
+ if(payload!==storedRaw||!valid(state)||new TextEncoder().encode(payload).length>CLOUD_MAX)throw new Error("Local progress must be saved and valid before syncing.");
+ return payload;
+}
+function decodeCloud(remote){
+ if(!remote||!Number.isInteger(remote.revision)||remote.revision<1||typeof remote.payload!=="string")throw new Error("Cloud progress format is invalid. No changes were made.");
+ let value;try{value=JSON.parse(remote.payload)}catch(e){throw new Error("Cloud progress could not be read. No changes were made.")}
+ if(!valid(value)||value.deckVersion!==2)throw new Error("Cloud progress is incompatible. No changes were made.");
+ return value;
+}
+function syncDecision(local,remote,meta,uid,hasProgress){
+ if(!remote)return meta?.uid===uid&&meta.revision>0?"conflict":"first";
+ if(remote.payload===local)return "same";
+ if(meta?.uid===uid&&meta.revision===remote.revision&&meta.payload===remote.payload)return "push";
+ if(meta?.uid===uid&&meta.revision<remote.revision&&meta.payload===local)return "pull";
+ if(!hasProgress&&!meta)return "pull";
+ return "conflict";
+}
+function queueCloudSync(){
+ if(!cloud.user||cloud.conflict)return;
+ clearTimeout(cloud.timer);cloud.timer=setTimeout(()=>syncCloud(),2500);
+}
+function cloudRef(uid){return cloud.api.doc(cloud.db,"progress",uid)}
+function checkAccount(uid){if(cloud.user?.uid!==uid||cloud.auth.currentUser?.uid!==uid)throw new Error("Account changed. No changes were made.")}
+function cloudBackup(raw,kind){
+ // Storage quota failure must block replacement, never silently drop a backup.
+ const key="artikel-cloud-backup-"+kind;
+ if(localStorage.getItem(key)===raw)return;
+ const existing=localStorage.getItem(key);
+ if(existing!==null)localStorage.setItem(key+"-previous-"+Date.now(),existing);
+ localStorage.setItem(key,raw);
+}
+async function cloudWrite(uid,expected,payload,archive=false){
+ const api=cloud.api,ref=cloudRef(uid);
+ await api.runTransaction(cloud.db,async tx=>{
+  checkAccount(uid);
+  const snap=await tx.get(ref),data=snap.exists()?snap.data():null;
+  if((data?.revision||0)!==(expected?.revision||0)||(data?.payload||null)!==(expected?.payload||null))throw new Error("Cloud progress changed on another device. Sync again to review both copies.");
+  if(archive&&data)tx.set(api.doc(cloud.db,"progress",uid,"history",String(data.revision)),data);
+  tx.set(ref,{payload,revision:(data?.revision||0)+1,updatedAt:api.serverTimestamp()});
+ });
+ checkAccount(uid);
+ const verified=await api.getDocFromServer(ref);
+ if(!verified.exists()||verified.data().payload!==payload||verified.data().revision!==(expected?.revision||0)+1)throw new Error("Cloud changed before verification. Sync again; local progress was retained.");
+ writeCloudMeta(uid,verified.data().revision,payload);
+}
+function cloudPull(uid,remote,local){
+ checkAccount(uid);
+ if(screen!=="menu"||localPayload()!==local)throw new Error("Return to the menu and sync again after your current activity.");
+ const value=decodeCloud(remote);
+ cloudBackup(local,"before-restore");
+ // The cloud snapshot and local backup have both been validated before replacing local data.
+ localStorage.setItem(KEY,remote.payload);storedRaw=remote.payload;state=value;
+ writeCloudMeta(uid,remote.revision,remote.payload);
+ renderMenu();refreshVoiceUI();
+}
+async function syncCloud(choice=null){
+ if(!cloud.user||!cloud.api||cloud.busy)return;
+ const uid=cloud.user.uid;clearTimeout(cloud.timer);cloud.busy=true;cloudUI("Checking cloud progress…");
+ try{
+  const local=localPayload(),snap=await cloud.api.getDocFromServer(cloudRef(uid));checkAccount(uid);
+  const remote=snap.exists()?snap.data():null;
+  if(remote)decodeCloud(remote);
+  const meta=cloudMeta(),hasProgress=Object.keys(state.cards).length>0||!!state.run||!!state.legacy;
+  let decision=syncDecision(local,remote,meta,uid,hasProgress);
+  if(choice){
+   if(!cloud.conflict||cloud.conflict.remote?.revision!==remote?.revision||cloud.conflict.remote?.payload!==remote?.payload||cloud.conflict.local!==local)throw new Error("A copy changed since you reviewed it. Sync again before choosing.");
+   decision=choice==="local"?"force-push":"pull";
+  }
+  if(decision==="first"||decision==="conflict"){
+   cloud.conflict={remote,local};cloud.ready=false;
+   cloudUI(remote?"Sync paused: both copies are safe.":"Signed in. Choose whether to upload this device's progress.");
+   return;
+  }
+  if(decision==="pull"){
+   if(screen!=="menu"){cloud.conflict={remote,local};cloud.ready=false;cloudUI("Cloud progress is available. Return to the menu before restoring.");return}
+   cloudPull(uid,remote,local);
+  }else if(decision==="push"||decision==="force-push"){
+   if(decision==="force-push"&&remote)cloudBackup(remote.payload,"before-cloud-replacement");
+   const localCards=JSON.parse(local).cards,removesCards=remote&&Object.keys(decodeCloud(remote).cards).some(id=>!localCards[id]);
+   await cloudWrite(uid,remote,local,decision==="force-push"||removesCards);
+  }else writeCloudMeta(uid,remote.revision,remote.payload);
+  cloud.conflict=null;cloud.ready=true;
+  cloudUI("Synced to "+(cloud.user.email||"your Google account")+".");
+ }catch(e){cloud.ready=false;cloud.conflict=null;cloudUI((e?.message||"Sync failed.")+" Your local progress remains on this device.")}
+ finally{cloud.busy=false;cloudUI();if(cloud.ready&&cloud.user?.uid===uid){try{if(cloudMeta()?.payload!==localPayload())queueCloudSync()}catch(e){}}}
+}
+async function initCloud(){
+ if(window.location.protocol!=="https:"){cloudUI("Cloud sync is available on the published HTTPS website. Local progress stays on this device.");return}
+ if(cloud.api||cloud.loading)return;
+ cloud.loading=true;cloudUI("Connecting to Firebase…");
+ try{
+  const base="https://www.gstatic.com/firebasejs/13.5.1/";
+  const [app,auth,db]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+  const instance=app.initializeApp(FIREBASE_CONFIG);cloud.api={...auth,...db};cloud.auth=auth.getAuth(instance);cloud.db=db.getFirestore(instance);
+  auth.onAuthStateChanged(cloud.auth,user=>{
+   clearTimeout(cloud.timer);cloud.user=user;cloud.conflict=null;cloud.ready=false;
+   if(user){cloudUI("Signed in. Checking progress…");syncCloud()}
+   else cloudUI("Not signed in. Your progress stays on this device.");
+  },()=>cloudUI("Sign-in unavailable. Local progress is safe."));
+ }catch(e){cloudUI("Firebase is unavailable. Local progress is safe; try signing in again.")}
+ finally{cloud.loading=false;cloudUI()}
+}
+function refreshBackupUI(){
+ try{show("export-previous",!!(localStorage.getItem("artikel-cloud-backup-before-restore")||localStorage.getItem(RELEASE_BACKUP_KEY)));show("export-cloud-backup",!!localStorage.getItem("artikel-cloud-backup-before-cloud-replacement"))}catch(e){}
+}
+$("export-previous").addEventListener("click",()=>exportProgress(localStorage.getItem("artikel-cloud-backup-before-restore")||localStorage.getItem(RELEASE_BACKUP_KEY)));
+$("export-cloud-backup").addEventListener("click",()=>exportProgress(localStorage.getItem("artikel-cloud-backup-before-cloud-replacement")));
+$("restore-progress").addEventListener("click",()=>$("restore-file").click());
+$("restore-file").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];e.target.value="";if(!file)return;
+ try{
+  if(file.size>CLOUD_MAX)throw new Error("Backup exceeds the supported size.");
+  const raw=await file.text(),value=normalizeStored(JSON.parse(raw));if(!valid(value))throw new Error("This is not a valid Artikel progress backup.");
+  if(!confirm("Restore this backup on this device? The current saved copy will be backed up first. Cloud sync will pause."))return;
+  if(cloud.busy)throw new Error("Wait for the current cloud sync to finish.");
+  const current=localStorage.getItem(KEY);if(current!==storedRaw)throw new Error("Progress changed in another tab. Reload before restoring.");
+  if(current)cloudBackup(current,"before-restore");
+  clearTimeout(cloud.timer);cloud.ready=false;cloud.conflict=null;
+  // A restored backup is an intentional local copy, not a synced baseline.
+  if(cloudMeta())localStorage.removeItem(CLOUD_META);
+  const next=JSON.stringify(value);localStorage.setItem(KEY,next);storedRaw=next;state=value;storageOK=true;storageBlocked=false;storageIssue="";
+  cloudUI(cloud.user?"Backup restored locally. Select Sync now to review cloud progress.":"Backup restored locally.");
+  renderMenu();refreshVoiceUI();refreshBackupUI();
+ }catch(err){alert(err.message||"Backup could not be restored.")}
+});
+$("cloud-signin").addEventListener("click",async()=>{
+ if(!cloud.api){await initCloud();if(!cloud.api)return;}
+ try{await cloud.api.signInWithPopup(cloud.auth,new cloud.api.GoogleAuthProvider())}
+ catch(e){cloudUI("Google sign-in did not finish. Try again; local progress is unchanged.")}
+});
+$("cloud-signout").addEventListener("click",async()=>{
+ if(!cloud.api||cloud.busy)return;clearTimeout(cloud.timer);
+ try{await cloud.api.signOut(cloud.auth)}catch(e){cloudUI("Could not sign out. Try again.")}
+});
+$("cloud-sync-now").addEventListener("click",()=>syncCloud());
+$("cloud-use-local").addEventListener("click",()=>{if(confirm("Sync this browser's saved progress to the signed-in account? An existing cloud copy will be backed up first."))syncCloud("local")});
+$("cloud-use-remote").addEventListener("click",()=>{if(confirm("Restore cloud progress to this browser? The current local copy will be backed up first."))syncCloud("remote")});
+window.addEventListener("online",()=>{if(cloud.user)syncCloud()});
+window.addEventListener("focus",()=>{if(cloud.user&&!cloud.busy)syncCloud()});
+
+save();renderMenu();refreshVoiceUI();initCloud();
 const invitation=coopInvite();if(invitation)openCoop(invitation);
 })();
 
