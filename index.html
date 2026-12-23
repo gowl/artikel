@@ -499,6 +499,29 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 @media(max-width:700px){.menu .mode-grid{grid-template-columns:1fr;gap:5px}.menu .mode-grid .mode-card{min-height:clamp(43px,8.5dvh,68px);padding:6px 9px}.menu .mode-card b{font-size:clamp(16px,4vw,21px)}.menu .mode-copy>span{font-size:11px;display:none}.coop-mode-grid{width:100%;max-width:520px}.coop-mode-grid .mode-card{padding:10px}.coop-mode-grid .mode-card b{font-size:clamp(18px,5vw,27px)}.coop-mode-grid .mode-card span{font-size:clamp(12px,3.3vw,16px)}.room-code-header{gap:8px}}
 @media(max-height:500px) and (min-width:701px){.menu .mode-grid .mode-card{min-height:48px;padding:5px 10px}.menu .mode-card b{font-size:19px}.menu .mode-copy>span{font-size:11px}.coop-mode-grid{width:min(100%,66dvh)}.coop-mode-grid .mode-card b{font-size:18px}.coop-mode-grid .mode-card span{font-size:12px}}
 
+
+/* Race controls share the page's actual center, independent of the right-hand player list. */
+.coop[data-phase=race] .coop-race{grid-template-columns:minmax(0,1fr) minmax(0,min(760px,58%)) minmax(0,1fr);column-gap:clamp(8px,1.3vw,18px)}
+.coop[data-phase=race] .coop-race-top>div:first-child{grid-column:1;grid-row:1;min-width:0}
+.coop[data-phase=race] #coop-race-board{grid-column:3;grid-row:1/5;justify-self:end;width:min(100%,300px);min-width:0}
+.coop[data-phase=race] .coop-word-area{grid-column:2;grid-row:2;min-width:0;width:100%;justify-self:center}
+.coop[data-phase=race] .coop-choices{grid-column:2;grid-row:3;justify-self:center;width:100%;margin:0}
+.coop[data-phase=race] .coop-skip{grid-column:2;grid-row:4;justify-self:center;width:100%}
+.coop[data-phase=race] .coop-choice{min-width:0}
+.coop[data-phase=race] .coop-word-area .word{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:980px){
+ .coop[data-phase=race] .coop-race{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px}
+ .coop[data-phase=race] #coop-race-board{grid-column:2;grid-row:1;justify-self:end;width:min(100%,300px)}
+ .coop[data-phase=race] #coop-race-board .coop-player{flex-direction:row;align-items:center;gap:6px;padding:5px 8px}
+ .coop[data-phase=race] .coop-word-area,.coop[data-phase=race] .coop-choices,.coop[data-phase=race] .coop-skip{grid-column:1/-1;width:min(760px,100%);justify-self:center}
+}
+@media(max-width:440px){
+ .coop[data-phase=race] .coop-choice{padding-inline:8px;font-size:clamp(21px,7vw,32px)}
+ .coop[data-phase=race] .coop-choice kbd{font-size:10px;padding:3px}
+ .coop[data-phase=race] #coop-race-board .coop-player{font-size:12px;padding:4px 6px}
+ .coop[data-phase=race] #coop-race-board .coop-player strong{font-size:14px}
+}
+
 </style>
 </head>
 <body>
