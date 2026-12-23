@@ -246,8 +246,8 @@ body[data-screen="coop"]:has(#coop[data-phase="end"]) .app{height:auto;min-heigh
 
 /* Dashboard: clear hierarchy, compact practice routes and independent filters. */
 :root{--surface:#1b201f;--surface-raised:#222827;--accent:#d2f66c;--select:#e8ebe4;--select-ink:#151a14}
-:root[data-theme=light]{color-scheme:light;--bg:#f4f4ef;--ink:#202421;--dim:#626b62;--line:#25352b26;--panel:#17251a06;--hover:#17251a0e;--surface:#fff;--surface-raised:#e9ede5;--accent:#507323;--select:#28382a;--select-ink:#fff}
-body[data-gender]{--ink:#f7f6f1;--surface:#173348;--surface-raised:#ffffff18;--accent:#ddf88b;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f4ef;--ink:#202421;--dim:#626b62;--line:#25352b26;--panel:#17251a06;--hover:#17251a0e;--surface:#fff;--surface-raised:#e9ede5;--accent:#d2f66c;--select:#d2f66c;--select-ink:#18210e}
+body[data-gender]{--ink:#f7f6f1;--surface:#173348;--surface-raised:#ffffff18;--accent:#d2f66c;color-scheme:dark}
 body:not([data-gender]) .top{max-width:1180px;width:100%;margin-inline:auto}
 body[data-screen=menu] .app{max-width:1320px;padding:clamp(16px,3vw,40px);gap:clamp(20px,4dvh,42px)}
 html:has(body[data-screen=menu]){height:auto;overflow:auto;overscroll-behavior:auto}
@@ -332,7 +332,7 @@ body:has(dialog[open]) .resume::after,body:has(dialog[open]) .next.ready{animati
 :root[data-theme=light] body:not([data-gender]) .tip-card[data-article=der] strong{color:#164da8}
 :root[data-theme=light] body:not([data-gender]) .tip-card[data-article=das] strong{color:#167347}
 :root[data-theme=light] body:not([data-gender]) .coop-player[data-self=true]{border-color:#697a6d}
-:root[data-theme=light] body:not([data-gender]) .coop-player[data-ready=true] strong{color:#507323}
+:root[data-theme=light] body:not([data-gender]) .coop-player[data-ready=true] strong{color:#d2f66c}
 :root[data-theme=light] body:not([data-gender]) .coop-player[data-flash=right],:root[data-theme=light] body:not([data-gender]) .coop-player[data-flash=wrong]{color:#fff}
 :root[data-theme=light] body:not([data-gender]) .coop-chat-message[data-self=true]{border:1px solid var(--line)}
 :root[data-theme=light] body:not([data-gender]) .coop-timer.urgent{color:#aa303e}
@@ -526,6 +526,14 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 .coop[data-phase=lobby] .coop-player[data-ready=true] > strong{color:#d2f66c}
 .coop[data-phase=lobby] .coop-player[data-ready=true] > strong::before{content:"✓";margin-right:5px;color:#d2f66c}
 :root[data-theme=light] body:not([data-gender]) .coop[data-phase=lobby] .coop-player[data-ready=true] > strong{background:#26331e;color:#d2f66c;padding:3px 7px;border-radius:6px}
+/* Retain the identity lime in light mode, using dark foregrounds on lime
+   surfaces and fine dark edges on small indicators for contrast. */
+:root[data-theme=light] body:not([data-gender]) .level-detail b{color:#18210e;background:var(--accent);border-radius:5px;padding:2px 6px;align-self:flex-end}
+:root[data-theme=light] body:not([data-gender]) .room-code-header h1 strong{color:#18210e;background:var(--accent);padding:0 .12em;border-radius:.12em}
+:root[data-theme=light] .brand .brand-i::before{box-shadow:0 0 0 1px #18210e}
+:root[data-theme=light] .brand .brand-dot{-webkit-text-stroke:.6px #18210e}
+:root[data-theme=light] body:not([data-gender]) .range-dots button::before{box-shadow:0 0 0 1px #626b62}
+:root[data-theme=light] body:not([data-gender]) .level-card progress{outline:1px solid var(--line)}
 </style>
 </head>
 <body>
