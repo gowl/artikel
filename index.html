@@ -536,6 +536,8 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 :root[data-theme=light] body:not([data-gender]) .level-card progress{outline:1px solid var(--line)}
 :root[data-theme=light] body:not([data-gender]) .coop-pack[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#18210e}
 :root[data-theme=light] body:not([data-gender]) .coop-pack[aria-pressed=true]:hover:not(:disabled){background:var(--accent);filter:brightness(.93)}
+/* Keep the active noun (and its revealed article) on a single line. */
+#word,#coop-word{white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;min-width:0}
 </style>
 </head>
 <body>
@@ -3431,6 +3433,25 @@ function start(mode,repeat=false,focus=null,tipId=null){
  if(focus==="tip"){state.run.focus=focus;state.run.tipId=tipId}
  drawNext();
 }
+function fitWord(el){
+ // Start from the responsive CSS size so shorter words and a larger viewport can grow again.
+ el.style.fontSize="";
+ if(!el.textContent||!document.createRange||!window.getComputedStyle)return;
+ const available=el.getBoundingClientRect().width;
+ if(available<=0)return;
+ const range=document.createRange();range.selectNodeContents(el);
+ const measured=range.getBoundingClientRect().width;
+ if(measured>available+.25){
+  const size=parseFloat(window.getComputedStyle(el).fontSize);
+  if(size>0)el.style.fontSize=Math.max(.1,Math.floor(size*Math.max(1,available-2)/measured*100)/100)+"px";
+ }
+}
+function refitActiveWord(){
+ if(screen==="run")fitWord($("word"));
+ else if(screen==="coop"&&coop?.phase==="race")fitWord($("coop-word"));
+}
+window.addEventListener("resize",refitActiveWord);
+document.fonts?.ready.then(refitActiveWord);
 function sizeWord(item,revealed,learn){
  const length=Array.from(item.word).length+(revealed?4:0),max=learn?11:revealed?9:13;
  const size=Math.min(max,Math.max(3,165/Math.max(8,length)));$("word").style.setProperty(revealed?"--answer-size":"--word-size",size+"vw");
@@ -3508,7 +3529,7 @@ function renderRun(){
   text("example-de","Example: "+item.example);text("example-en",item.translation);show("example-en",false);$("translation-toggle").setAttribute("aria-expanded","false");$("translation-toggle").setAttribute("aria-label","Show English translation");$("translation-toggle").title="Show English translation";
  }
  if(learn)updateLearningSelection(r,item);else $("next").classList.toggle("ready",false);
- show("audio-alert",false);refreshVoiceUI();
+ show("audio-alert",false);refreshVoiceUI();fitWord($("word"));
 }
 function grade(item,right){
  const before=currentLevel(),r=card(item.id),now=Date.now();r.attempts++;
@@ -3823,7 +3844,7 @@ function coopTick(c){
  text("coop-prompt",before?"Get ready":finished?"Finished · Waiting for the other players":revealed&&c.reveal.outcome==="wrong"?"Time penalty · "+Math.max(1,Math.ceil((p.unlockAt-now)/1000))+"s":revealed?"":"Choose the article");
  if(!before&&!finished&&!revealed)c.seen.add(c.queue[p.index]);
  const word=before?String(Math.max(1,Math.ceil((c.startAt-now)/1000))):finished?"":revealed?c.reveal.article+" "+c.reveal.word:byId.get(c.queue[p.index]).word;
- if($("coop-word").textContent!==word){text("coop-word",word);$("coop-word").style.setProperty("--word-size",Math.min(13,130/Math.max(1,word.length))+"vw")}
+ if($("coop-word").textContent!==word){text("coop-word",word);$("coop-word").style.setProperty("--word-size",Math.min(13,130/Math.max(1,word.length))+"vw");fitWord($("coop-word"))}
  document.querySelectorAll(".coop-choice").forEach(b=>b.disabled=before||finished||locked);$("coop-skip").disabled=before||finished||locked;
  for(let i=0;i<4;i++)if(c.flashes[i]&&Date.now()>=c.flashes[i].until){delete $("coop-race-p"+i).dataset.flash;c.flashes[i]=null}
  if(finished&&!c.stopped){c.stopped=true;endSound()}
