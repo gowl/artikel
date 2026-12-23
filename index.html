@@ -353,7 +353,7 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 .menu .mode-card .mode-arrow{visibility:hidden}.menu .mode-card.primary .mode-arrow{visibility:visible;color:var(--accent)}
 .filter-panel{padding:9px 11px;gap:6px}.menu .pack{padding:5px 3px}.menu .counter{min-height:clamp(45px,9vh,72px);padding:7px 10px}.menu .counter strong{font-size:23px;margin-top:1px}.counter-browse{right:25px;bottom:5px}
 .menu .menu-bottom{padding:0;border:0;background:none;display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap}
-.go-button{flex:1;display:flex;align-items:center;justify-content:space-between;min-height:58px;background:var(--accent);color:#18210e;border-radius:12px;padding:8px 18px;font-size:23px;font-weight:800}.go-button:hover:not(:disabled){background:var(--accent);filter:brightness(.92)}:root[data-theme=light] .go-button{color:white}
+.go-button{flex:1;display:flex;align-items:center;justify-content:space-between;min-height:58px;background:var(--accent);color:#18210e;border-radius:12px;padding:8px 18px;font-size:23px;font-weight:800}.go-button:hover:not(:disabled){background:var(--accent);filter:brightness(.92)}:root[data-theme=light] .go-button{color:#18210e}
 .go-arrow{display:flex;flex-direction:column;align-items:center;line-height:1}.go-arrow strong{font-size:33px;transform:scaleX(.75)}.go-arrow small{font-size:10px;text-transform:uppercase;letter-spacing:.1em}
 .range-wrap{position:relative;padding:0 6px}.range-wrap input{width:100%;margin:0;accent-color:var(--accent);height:19px;cursor:pointer}.range-dots{display:flex;justify-content:space-between;gap:1px}.range-dots button{font-size:11px;padding:0 2px;color:var(--dim)}.range-dots button::before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 auto 2px}
 .menu .resume{min-height:34px;padding:5px 10px;font-size:12px}.menu .resume-label{padding:4px 8px}
@@ -534,6 +534,8 @@ body[data-screen=menu] .app{height:100dvh;min-height:0;padding:clamp(10px,2vh,22
 :root[data-theme=light] .brand .brand-dot{-webkit-text-stroke:.6px #18210e}
 :root[data-theme=light] body:not([data-gender]) .range-dots button::before{box-shadow:0 0 0 1px #626b62}
 :root[data-theme=light] body:not([data-gender]) .level-card progress{outline:1px solid var(--line)}
+:root[data-theme=light] body:not([data-gender]) .coop-pack[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#18210e}
+:root[data-theme=light] body:not([data-gender]) .coop-pack[aria-pressed=true]:hover:not(:disabled){background:var(--accent);filter:brightness(.93)}
 </style>
 </head>
 <body>
